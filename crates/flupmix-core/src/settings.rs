@@ -12,27 +12,25 @@ use crate::config::config_path;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Palette {
-    /// Cyberdream, high-contrast variant.
+    /// flup brand dark (default). Settings written by the old cyberdream and mint palettes load as this.
     #[default]
-    CyberdreamHighContrast,
-    /// Cyberdream, regular dark variant.
-    Cyberdream,
-    /// The original flup·trade mint-on-green look.
-    Mint,
+    #[serde(
+        alias = "cyberdream_high_contrast",
+        alias = "cyberdream",
+        alias = "mint"
+    )]
+    Dark,
+    /// flup brand light.
+    Light,
 }
 
 impl Palette {
-    pub const ALL: [Palette; 3] = [
-        Palette::CyberdreamHighContrast,
-        Palette::Cyberdream,
-        Palette::Mint,
-    ];
+    pub const ALL: [Palette; 2] = [Palette::Dark, Palette::Light];
 
     pub fn label(self) -> &'static str {
         match self {
-            Palette::CyberdreamHighContrast => "Cyberdream high contrast",
-            Palette::Cyberdream => "Cyberdream",
-            Palette::Mint => "Mint",
+            Palette::Dark => "Dark",
+            Palette::Light => "Light",
         }
     }
 }
@@ -228,11 +226,19 @@ mod tests {
     }
 
     #[test]
+    fn legacy_palette_names_load_as_dark() {
+        for name in ["cyberdream_high_contrast", "cyberdream", "mint"] {
+            let s: Settings = toml::from_str(&format!("palette = \"{name}\"")).unwrap();
+            assert_eq!(s.palette, Palette::Dark);
+        }
+    }
+
+    #[test]
     fn round_trips_and_fills_missing_fields() {
         let dir = temp("rt");
         let path = dir.join("settings.toml");
         let mut s = Settings {
-            palette: Palette::Mint,
+            palette: Palette::Light,
             wheel_step_db: 1.0,
             ..Settings::default()
         };

@@ -1,5 +1,5 @@
 use crate::theme;
-use gpui::{div, prelude::*, rgb, App, Context, FocusHandle, KeyDownEvent, Render, Window};
+use gpui::{div, prelude::*, px, rgb, App, Context, FocusHandle, KeyDownEvent, Render, Window};
 
 type Commit = Box<dyn Fn(&str, &mut App)>;
 
@@ -143,15 +143,15 @@ impl Render for TextField {
             .min_w_0()
             .px_2()
             .py_1()
-            .rounded_sm()
+            .rounded(px(theme::RADIUS))
             .border_1()
             .border_color(rgb(if self.editing {
-                theme::colors().accent
+                theme::colors().primary
             } else {
                 theme::colors().border
             }))
-            .bg(rgb(theme::colors().panel_sunken))
-            .text_color(rgb(theme::colors().text))
+            .bg(rgb(theme::colors().background))
+            .text_color(rgb(theme::colors().foreground))
             .text_sm()
             .cursor_text()
             .overflow_x_hidden()

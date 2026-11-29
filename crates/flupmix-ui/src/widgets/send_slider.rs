@@ -101,9 +101,9 @@ impl Render for SendSlider {
                     .min_w_0()
                     .h(px(10.))
                     .border_1()
-                    .border_color(rgb(theme::colors().border_strong))
+                    .border_color(rgb(theme::colors().input))
                     .rounded_sm()
-                    .bg(rgb(theme::colors().panel_sunken))
+                    .bg(rgb(theme::colors().background))
                     .cursor_pointer()
                     .child(
                         canvas(
@@ -137,7 +137,7 @@ impl Render for SendSlider {
                             .top_0()
                             .h_full()
                             .w(relative(position))
-                            .bg(rgb(theme::colors().accent_dim)),
+                            .bg(rgb(theme::colors().primary)),
                     )
                     .child(
                         div()
@@ -148,7 +148,7 @@ impl Render for SendSlider {
                             .w(px(6.))
                             .h(px(14.))
                             .rounded_sm()
-                            .bg(rgb(theme::colors().accent)),
+                            .bg(rgb(theme::colors().primary)),
                     )
                     .on_mouse_down(
                         MouseButton::Left,
@@ -182,7 +182,7 @@ impl Render for SendSlider {
                     .flex_none()
                     .font_family(theme::FONT_MONO)
                     .text_xs()
-                    .text_color(rgb(theme::colors().text))
+                    .text_color(rgb(theme::colors().foreground))
                     .child(format!("{gain:+.1}")),
             )
     }

@@ -41,6 +41,5 @@ package() {
   install -Dm644 assets/flupmix.desktop "$pkgdir/usr/share/applications/flupmix.desktop"
   install -Dm644 assets/flupmix.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/flupmix.svg"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 assets/fonts/IBMPlexSans-LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/IBMPlexSans-LICENSE.txt"
-  install -Dm644 assets/fonts/Lilex-OFL.txt "$pkgdir/usr/share/licenses/$pkgname/Lilex-OFL.txt"
+  install -Dm644 assets/fonts/Geist-OFL.txt "$pkgdir/usr/share/licenses/$pkgname/Geist-OFL.txt"
 }

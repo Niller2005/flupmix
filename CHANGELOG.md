@@ -7,6 +7,10 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+- Interface, icon and README art follow the flup brand: near-black surfaces, teal accent, Geist and Geist Mono (replacing IBM Plex Sans and Lilex), square-dot wordmark.
+- The colour palette setting is now Dark or Light; settings saved with the old Cyberdream or Mint palettes load as Dark.
+
 ## [0.5.3] - 2026-11-26
 
 ### Changed

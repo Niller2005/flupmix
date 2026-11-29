@@ -88,7 +88,7 @@ fn section(label: &'static str) -> Div {
         div()
             .text_sm()
             .font_family(theme::FONT_MONO)
-            .text_color(rgb(theme::colors().text_dim))
+            .text_color(rgb(theme::colors().muted_foreground))
             .child(label),
     )
 }
@@ -243,7 +243,7 @@ impl Render for SettingsDialog {
             .max_h(gpui::px(500.))
             .min_h_0()
             .overflow_y_scroll()
-            .text_color(rgb(theme::colors().text))
+            .text_color(rgb(theme::colors().foreground))
             .child(
                 div()
                     .flex()
@@ -253,7 +253,7 @@ impl Render for SettingsDialog {
                     .child(
                         div()
                             .text_xs()
-                            .text_color(rgb(theme::colors().text_dim))
+                            .text_color(rgb(theme::colors().muted_foreground))
                             .child("Changes apply immediately and are saved automatically."),
                     )
                     .child(
@@ -264,7 +264,7 @@ impl Render for SettingsDialog {
                             .children(self.error.as_ref().map(|error| {
                                 div()
                                     .text_sm()
-                                    .text_color(rgb(theme::colors().red))
+                                    .text_color(rgb(theme::colors().destructive))
                                     .child(error.clone())
                             }))
                             .child(self.toggle_row(
@@ -275,7 +275,7 @@ impl Render for SettingsDialog {
                             .child(
                                 div()
                                     .text_xs()
-                                    .text_color(rgb(theme::colors().text_dim))
+                                    .text_color(rgb(theme::colors().muted_foreground))
                                     .child(
                                     "Close to tray and start minimised require a system tray host.",
                                 ),
@@ -316,13 +316,13 @@ impl Render for SettingsDialog {
                             .child(
                                 div()
                                     .text_xs()
-                                    .text_color(rgb(theme::colors().text_dim))
+                                    .text_color(rgb(theme::colors().muted_foreground))
                                     .child("Alt+1–9: mute the Nth input."),
                             )
                             .child(
                                 div()
                                     .text_xs()
-                                    .text_color(rgb(theme::colors().text_dim))
+                                    .text_color(rgb(theme::colors().muted_foreground))
                                     .child(
                                     "Ctrl+Shift+1–9: load the Nth preset in alphabetical order.",
                                 ),

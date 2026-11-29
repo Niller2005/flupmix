@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/mixer.png" width="100%" alt="The flupmix mixer window: five input strips with faders, peak meters, hardware and bus sends, next to a Headphones hardware bus and two virtual buses named Stream and Voice.">
+  <img src="./assets/readme/mixer.png" width="100%" alt="The flupmix mixer window: five input strips with faders, peak meters, hardware and bus sends, next to a Headphones hardware bus and three virtual buses named Stream, Voice and Comms.">
 </p>
 
 flupmix is an audio mixer for Linux in the spirit of Voicemeeter. Think
@@ -46,7 +46,7 @@ assignment wins, then the catch-all strip takes whatever is left unless that
 strip blocks it.
 
 <p align="center">
-  <img src="./assets/readme/patchbay.png" width="100%" alt="The flupmix patchbay tab: applications on the left, flupmix strips, the mixer node, virtual bus nodes and a hardware headphones sink on the right, joined by cyan links.">
+  <img src="./assets/readme/patchbay.png" width="100%" alt="The flupmix patchbay tab: applications on the left, flupmix strips, the mixer node, virtual bus nodes and a hardware headphones sink on the right, joined by teal links.">
 </p>
 
 <img src="./assets/readme/section-install.svg" width="100%" alt="02 Install: prebuilt AppImage, tarball, or build from source">
@@ -123,4 +123,4 @@ tray; without a tray host, closing quits.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Bundled fonts: IBM Plex Sans and Lilex, both under the SIL Open Font License (`assets/fonts/`).
+MIT, see [LICENSE](LICENSE). Bundled fonts: Geist and Geist Mono, both under the SIL Open Font License (`assets/fonts/`).

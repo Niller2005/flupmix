@@ -167,9 +167,9 @@ impl Render for Fader {
                     .font_family(theme::FONT_MONO)
                     .text_xs()
                     .text_color(rgb(if clip {
-                        theme::colors().red
+                        theme::colors().destructive
                     } else {
-                        theme::colors().text_dim
+                        theme::colors().muted_foreground
                     }))
                     .child(if clip { "● CLIP" } else { "● PEAK" }),
             )
@@ -217,7 +217,7 @@ impl Render for Fader {
                             .w(px(4.))
                             .h_full()
                             .rounded_full()
-                            .bg(rgb(theme::colors().border_strong)),
+                            .bg(rgb(theme::colors().input)),
                     )
                     .children(
                         [12., 6., 0., -6., -20., -40., -60.]
@@ -229,9 +229,9 @@ impl Render for Fader {
                                     .top(relative(1. - db::pos_from_db(tick)))
                                     .mt(px(-7.))
                                     .text_color(rgb(if tick == 0. {
-                                        theme::colors().text
+                                        theme::colors().foreground
                                     } else {
-                                        theme::colors().text_dim
+                                        theme::colors().muted_foreground
                                     }))
                                     .font_family(theme::FONT_MONO)
                                     .text_xs()
@@ -247,8 +247,8 @@ impl Render for Fader {
                             .w(px(10.))
                             .h_full()
                             .border_1()
-                            .border_color(rgb(theme::colors().border_strong))
-                            .bg(rgb(theme::colors().panel_sunken))
+                            .border_color(rgb(theme::colors().input))
+                            .bg(rgb(theme::colors().background))
                             .children(if led {
                                 led_segments(self.levels[i], self.holds[i])
                             } else {
@@ -276,14 +276,14 @@ impl Render for Fader {
                             .h(px(14.))
                             .rounded_sm()
                             .border_1()
-                            .border_color(rgb(theme::colors().accent))
-                            .bg(rgb(theme::colors().text))
+                            .border_color(rgb(theme::colors().primary))
+                            .bg(rgb(theme::colors().foreground))
                             .child(
                                 div()
                                     .mt(px(6.))
                                     .h(px(2.))
                                     .w_full()
-                                    .bg(rgb(theme::colors().accent_dim)),
+                                    .bg(rgb(theme::colors().primary)),
                             ),
                     )
                     .on_mouse_down(
@@ -318,7 +318,7 @@ impl Render for Fader {
                     .flex_none()
                     .font_family(theme::FONT_MONO)
                     .text_sm()
-                    .text_color(rgb(theme::colors().accent))
+                    .text_color(rgb(theme::colors().primary))
                     .child(format!("{:+.1} dB", self.gain)),
             )
     }
@@ -329,19 +329,19 @@ const LED_SEGMENTS: usize = 36;
 fn zone_color(db: f32) -> u32 {
     let colors = theme::colors();
     if db >= -3. {
-        colors.red
+        colors.destructive
     } else if db >= -12. {
-        colors.orange
+        colors.warning
     } else {
-        colors.green
+        colors.success
     }
 }
 
 fn bar_segments(level: f32) -> Vec<Div> {
     [
-        (db::MIN_DB, -12., theme::colors().green),
-        (-12., -3., theme::colors().orange),
-        (-3., db::MAX_DB, theme::colors().red),
+        (db::MIN_DB, -12., theme::colors().success),
+        (-12., -3., theme::colors().warning),
+        (-3., db::MAX_DB, theme::colors().destructive),
     ]
     .into_iter()
     .map(|(low, high, color)| {
@@ -385,7 +385,7 @@ fn led_segments(level: f32, hold: f32) -> Vec<Div> {
 
 /// An unlit LED: the zone colour at about 18% over the dark track.
 fn dim(color: u32) -> u32 {
-    let base = theme::colors().panel_sunken;
+    let base = theme::colors().background;
     let mix = |shift: u32| {
         let c = (color >> shift) & 0xff;
         let b = (base >> shift) & 0xff;

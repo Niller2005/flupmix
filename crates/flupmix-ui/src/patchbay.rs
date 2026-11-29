@@ -646,11 +646,11 @@ impl PatchbayView {
             rows[side] += 1;
             let compatible = self.target == Some(port.id);
             let color = if compatible {
-                theme::colors().accent
+                theme::colors().primary
             } else if port.monitor {
-                theme::colors().text_faint
+                theme::colors().muted_foreground
             } else {
-                theme::colors().text_dim
+                theme::colors().muted_foreground
             };
             div()
                 .absolute()
@@ -669,7 +669,7 @@ impl PatchbayView {
                         .rounded_full()
                         .bg(rgb(color))
                         .when(compatible, |el| {
-                            el.border_2().border_color(rgb(theme::colors().text))
+                            el.border_2().border_color(rgb(theme::colors().foreground))
                         }),
                 )
                 .child(
@@ -690,14 +690,14 @@ impl PatchbayView {
             .top(px(position.y))
             .w(px(CARD_WIDTH))
             .h(px(self.node_height(node.id)))
-            .rounded_md()
+            .rounded(px(theme::RADIUS))
             .border_1()
             .border_color(rgb(if node.ours {
-                theme::colors().accent
+                theme::colors().primary
             } else {
-                theme::colors().border_strong
+                theme::colors().input
             }))
-            .bg(rgb(theme::colors().panel_raised))
+            .bg(rgb(theme::colors().card))
             .overflow_hidden()
             .child(
                 div()
@@ -707,19 +707,15 @@ impl PatchbayView {
                     .cursor_move()
                     .border_b_1()
                     .border_color(rgb(theme::colors().border))
-                    .bg(rgb(if node.ours {
-                        theme::colors().accent_bg
-                    } else {
-                        theme::colors().panel
-                    }))
+                    .bg(rgb(theme::colors().secondary))
                     .child(
                         div()
                             .text_sm()
                             .font_weight(gpui::FontWeight::SEMIBOLD)
                             .text_color(rgb(if node.ours {
-                                theme::colors().accent
+                                theme::colors().primary
                             } else {
-                                theme::colors().text
+                                theme::colors().foreground
                             }))
                             .overflow_hidden()
                             .text_ellipsis()
@@ -732,7 +728,7 @@ impl PatchbayView {
                     .child(
                         div()
                             .text_xs()
-                            .text_color(rgb(theme::colors().text_dim))
+                            .text_color(rgb(theme::colors().muted_foreground))
                             .child(node.media_class.clone()),
                     ),
             )
@@ -751,11 +747,11 @@ impl Render for PatchbayView {
                 (
                     wire.points,
                     if Some(wire.id) == selected {
-                        theme::colors().magenta
+                        theme::colors().chart_2
                     } else if wire.ours {
-                        theme::colors().accent
+                        theme::colors().primary
                     } else {
-                        theme::colors().text_faint
+                        theme::colors().muted_foreground
                     },
                     if Some(wire.id) == selected { 3.5 } else { 2.0 },
                 )
@@ -771,7 +767,7 @@ impl Render for PatchbayView {
             } else {
                 (target, port.position)
             };
-            painted.push((curve(start, end), theme::colors().accent, 2.5));
+            painted.push((curve(start, end), theme::colors().primary, 2.5));
         }
         let focused = self.search_focus.is_focused(window);
         let search = if focused {
@@ -801,20 +797,20 @@ impl Render for PatchbayView {
             None
         };
 
-        div().size_full().min_h_0().flex().flex_col().font_family(theme::FONT_UI)
-            .text_color(rgb(theme::colors().text)).bg(rgb(theme::colors().bg))
+        div().size_full().min_h_0().flex().flex_col().font_family(theme::FONT_SANS)
+            .text_color(rgb(theme::colors().foreground)).bg(rgb(theme::colors().background))
             .child(div().flex().items_center().gap_3().p_3().border_b_1().border_color(rgb(theme::colors().border))
                 .child(div().id("patchbay-search").track_focus(&self.search_focus)
-                    .w_64().h_8().px_2().flex().items_center().overflow_hidden().rounded_sm().border_1()
-                    .border_color(rgb(if focused { theme::colors().accent } else { theme::colors().border_strong }))
-                    .bg(rgb(theme::colors().panel_sunken)).text_sm().text_color(rgb(if focused || !self.query.is_empty() { theme::colors().text } else { theme::colors().text_dim }))
+                    .w_64().h_8().px_2().flex().items_center().overflow_hidden().rounded(px(theme::RADIUS)).border_1()
+                    .border_color(rgb(if focused { theme::colors().primary } else { theme::colors().input }))
+                    .bg(rgb(theme::colors().background)).text_sm().text_color(rgb(if focused || !self.query.is_empty() { theme::colors().foreground } else { theme::colors().muted_foreground }))
                     .child(search).on_mouse_down(MouseButton::Left, cx.listener(|this, _, window, cx| {
                         window.focus(&this.search_focus, cx);
                         cx.notify();
                     })).on_key_down(cx.listener(Self::search_key)))
-                .child(div().id("patchbay-scope").px_3().py_1().rounded_sm().border_1().cursor_pointer()
-                    .border_color(rgb(if self.scoped { theme::colors().accent_dim } else { theme::colors().border_strong }))
-                    .text_sm().text_color(rgb(if self.scoped { theme::colors().accent } else { theme::colors().text_dim }))
+                .child(div().id("patchbay-scope").px_3().py_1().rounded(px(theme::RADIUS)).border_1().cursor_pointer()
+                    .border_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().input }))
+                    .text_sm().text_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().muted_foreground }))
                     .child(if self.scoped { "Only flupmix + connected" } else { "All nodes" })
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.scoped = !this.scoped;
@@ -824,8 +820,8 @@ impl Render for PatchbayView {
                         this.rebuild_geometry();
                         cx.notify();
                     })))
-                .child(div().id("patchbay-layout").px_3().py_1().rounded_sm().border_1().border_color(rgb(theme::colors().border_strong))
-                    .text_sm().cursor_pointer().hover(|el| el.bg(rgb(theme::colors().panel_raised))).child("Auto layout")
+                .child(div().id("patchbay-layout").px_3().py_1().rounded(px(theme::RADIUS)).border_1().border_color(rgb(theme::colors().input))
+                    .text_sm().cursor_pointer().hover(|el| el.bg(rgb(theme::colors().secondary))).child("Auto layout")
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.positions.clear();
                         this.pan = Position::default();
@@ -836,7 +832,7 @@ impl Render for PatchbayView {
                         cx.notify();
                     }))))
             .child(div().id("patchbay-canvas").track_focus(&self.canvas_focus)
-                .relative().flex_1().min_h_0().w_full().overflow_hidden().bg(rgb(theme::colors().panel_sunken))
+                .relative().flex_1().min_h_0().w_full().overflow_hidden().bg(rgb(theme::colors().background))
                 .child(canvas(move |area, _, _| { bounds.set(area); }, move |area, _, window, _| {
                     for (points, color, width) in painted {
                         let screen = points.map(|p| p.pixels() + area.origin);
@@ -851,7 +847,7 @@ impl Render for PatchbayView {
                 .when(empty.is_none(), |el| el.children(self.snapshot.graph.nodes.iter()
                     .filter(|node| self.visible.contains(&node.id)).map(|node| self.node_card(node))))
                 .when_some(empty, |el, message| el.child(div().absolute().inset_0().flex().items_center().justify_center()
-                    .text_color(rgb(theme::colors().text_dim)).child(message)))
+                    .text_color(rgb(theme::colors().muted_foreground)).child(message)))
                 .on_mouse_down(MouseButton::Left, cx.listener(|this, event: &gpui::MouseDownEvent, window, cx| {
                     this.pointer_down(event.position, window, cx);
                 }))
@@ -891,7 +887,7 @@ impl Render for PatchbayView {
                     }
                     cx.stop_propagation();
                 })))
-            .child(div().h_7().px_3().flex().items_center().text_xs().text_color(rgb(theme::colors().text_dim))
+            .child(div().h_7().px_3().flex().items_center().text_xs().text_color(rgb(theme::colors().muted_foreground))
                 .child("Drag ports to connect · select a cable and Delete to disconnect · drag background or scroll to pan"))
     }
 }

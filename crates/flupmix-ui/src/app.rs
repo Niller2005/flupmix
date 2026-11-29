@@ -214,9 +214,9 @@ impl Render for RootView {
             .size_full()
             .flex()
             .flex_col()
-            .bg(rgb(theme::colors().bg))
-            .text_color(rgb(theme::colors().text))
-            .font_family(theme::FONT_UI)
+            .bg(rgb(theme::colors().background))
+            .text_color(rgb(theme::colors().foreground))
+            .font_family(theme::FONT_SANS)
             .track_focus(&self.focus)
             .capture_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, window, cx| {
                 if this.shortcut(event, window, cx) {
@@ -253,11 +253,20 @@ impl Render for RootView {
                     .child(
                         div()
                             .flex()
-                            .items_center()
+                            .items_end()
                             .mr_6()
                             .text_2xl()
+                            .font_weight(gpui::FontWeight::BOLD)
                             .child("flup")
-                            .child(div().text_color(rgb(theme::colors().accent)).child("·mix")),
+                            // Square dot on the lower half of the x-height, as in the wordmark.
+                            .child(
+                                div()
+                                    .size(px(4.))
+                                    .mx(px(3.))
+                                    .mb(px(15.))
+                                    .bg(rgb(theme::colors().primary)),
+                            )
+                            .child(div().text_color(rgb(theme::colors().primary)).child("mix")),
                     )
                     .child(
                         button("mixer-tab", "Mixer", self.tab == Tab::Mixer).on_click(cx.listener(
@@ -280,14 +289,14 @@ impl Render for RootView {
                             .text_xs()
                             .border_1()
                             .border_color(rgb(if self.connected {
-                                theme::colors().green
+                                theme::colors().success
                             } else {
                                 theme::colors().border
                             }))
                             .text_color(rgb(if self.connected {
-                                theme::colors().green
+                                theme::colors().success
                             } else {
-                                theme::colors().text_dim
+                                theme::colors().muted_foreground
                             }))
                             .child(if self.connected {
                                 "● PipeWire connected"
