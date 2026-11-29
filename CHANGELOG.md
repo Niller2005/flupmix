@@ -7,6 +7,8 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-11-30
+
 ### Changed
 - Interface, icon and README art follow the flup brand: near-black surfaces, teal accent, Geist and Geist Mono (replacing IBM Plex Sans and Lilex), square-dot wordmark.
 - The colour palette setting is now Dark or Light; settings saved with the old Cyberdream or Mint palettes load as Dark.
@@ -80,7 +82,8 @@ First release.
 - TOML persistence in `~/.config/flupmix/config.toml`, system tray (StatusNotifierItem) with keep-running on window close.
 - Desktop entry, icon and `install.sh` for per-user installation.
 
-[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.3...HEAD
+[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.4...HEAD
+[0.5.4]: https://github.com/Niller2005/flupmix/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/Niller2005/flupmix/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/Niller2005/flupmix/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/Niller2005/flupmix/compare/v0.5.0...v0.5.1
