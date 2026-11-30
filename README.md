@@ -1,4 +1,11 @@
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/flup-mix.banner.dark.svg">
+    <img alt="flup·mix" src="./assets/brand/flup-mix.banner.light.svg" width="480">
+  </picture>
+</p>
+
+<p align="center">
   <img src="./assets/readme/hero.gif" width="100%" alt="flup·mix: Voicemeeter-style mixing for Linux, built on PipeWire. Five input strips feed a hardware bus and a virtual microphone bus.">
 </p>
 
