@@ -648,7 +648,7 @@ impl PatchbayView {
             let color = if compatible {
                 theme::colors().primary
             } else if port.monitor {
-                theme::colors().muted_foreground
+                theme::colors().syntax_comment
             } else {
                 theme::colors().muted_foreground
             };
