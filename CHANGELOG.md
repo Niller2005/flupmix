@@ -7,6 +7,8 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-11-30
+
 ### Changed
 - Mixer and Patchbay are a segmented tab control beside the wordmark (Ctrl+1 and Ctrl+2 hints), with the PipeWire status as a small pill. Input and bus counters are grouped controls, and LED meter segments have rounded corners.
 
@@ -85,7 +87,8 @@ First release.
 - TOML persistence in `~/.config/flupmix/config.toml`, system tray (StatusNotifierItem) with keep-running on window close.
 - Desktop entry, icon and `install.sh` for per-user installation.
 
-[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.4...HEAD
+[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.5...HEAD
+[0.5.5]: https://github.com/Niller2005/flupmix/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/Niller2005/flupmix/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/Niller2005/flupmix/compare/v0.5.2...v0.5.3
 [0.5.2]: https://github.com/Niller2005/flupmix/compare/v0.5.1...v0.5.2
