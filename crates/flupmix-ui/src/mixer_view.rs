@@ -222,34 +222,58 @@ impl MixerView {
         let buses = state.buses.len();
         let last_strip = state.strips.last().map(|s| s.id);
         let last_bus = state.buses.last().map(|b| b.id);
+        let group = |label: &'static str| {
+            div()
+                .flex()
+                .items_center()
+                .gap_2()
+                .h(px(40.))
+                .pl_3()
+                .pr_1()
+                .rounded(px(theme::RADIUS))
+                .border_1()
+                .border_color(rgb(theme::colors().border))
+                .bg(rgb(theme::colors().card))
+                .child(
+                    div()
+                        .font_family(theme::FONT_MONO)
+                        .text_xs()
+                        .text_color(rgb(theme::colors().muted_foreground))
+                        .child(label),
+                )
+        };
         div()
             .flex()
             .items_center()
             .gap_3()
-            .h(px(54.))
+            .h(px(60.))
             .flex_none()
             .px_5()
             .child(
-                div()
-                    .font_family(theme::FONT_MONO)
-                    .text_xs()
-                    .text_color(rgb(theme::colors().muted_foreground))
-                    .child("INPUTS"),
-            )
-            .child(button("remove-input", "−", false).on_click(cx.listener(
-                move |this, _, _, cx| {
-                    if let Some(id) = last_strip {
-                        this.change(cx, |s| s.remove_strip(id));
-                    }
-                },
-            )))
-            .child(format!("{inputs} / {MAX_STRIPS}"))
-            .child(
-                button("add-input", "+", false).on_click(cx.listener(move |this, _, w, cx| {
-                    if inputs < MAX_STRIPS {
-                        this.show(Menu::AddStrip, w, cx);
-                    }
-                })),
+                group("INPUTS")
+                    .child(button("remove-input", "−", false).on_click(cx.listener(
+                        move |this, _, _, cx| {
+                            if let Some(id) = last_strip {
+                                this.change(cx, |s| s.remove_strip(id));
+                            }
+                        },
+                    )))
+                    .child(
+                        div()
+                            .min_w(px(44.))
+                            .flex()
+                            .justify_center()
+                            .font_family(theme::FONT_MONO)
+                            .text_sm()
+                            .child(format!("{inputs} / {MAX_STRIPS}")),
+                    )
+                    .child(button("add-input", "+", false).on_click(cx.listener(
+                        move |this, _, w, cx| {
+                            if inputs < MAX_STRIPS {
+                                this.show(Menu::AddStrip, w, cx);
+                            }
+                        },
+                    ))),
             )
             .child(
                 button("presets", "Presets", self.menu == Some(Menu::Presets)).on_click(
@@ -263,28 +287,32 @@ impl MixerView {
             )
             .child(div().flex_1())
             .child(
-                div()
-                    .font_family(theme::FONT_MONO)
-                    .text_xs()
-                    .text_color(rgb(theme::colors().muted_foreground))
-                    .child("BUSES"),
-            )
-            .child(
-                button("remove-bus", "−", false).on_click(cx.listener(move |this, _, _, cx| {
-                    if let Some(id) = last_bus {
-                        this.change(cx, |s| s.remove_bus(id));
-                    }
-                })),
-            )
-            .child(format!("{buses} / {MAX_BUSES}"))
-            .child(
-                button("add-bus", "+", false).on_click(cx.listener(move |this, _, _, cx| {
-                    if buses < MAX_BUSES {
-                        this.change(cx, |s| {
-                            s.add_bus(&format!("Bus {}", buses + 1));
-                        });
-                    }
-                })),
+                group("BUSES")
+                    .child(button("remove-bus", "−", false).on_click(cx.listener(
+                        move |this, _, _, cx| {
+                            if let Some(id) = last_bus {
+                                this.change(cx, |s| s.remove_bus(id));
+                            }
+                        },
+                    )))
+                    .child(
+                        div()
+                            .min_w(px(44.))
+                            .flex()
+                            .justify_center()
+                            .font_family(theme::FONT_MONO)
+                            .text_sm()
+                            .child(format!("{buses} / {MAX_BUSES}")),
+                    )
+                    .child(button("add-bus", "+", false).on_click(cx.listener(
+                        move |this, _, _, cx| {
+                            if buses < MAX_BUSES {
+                                this.change(cx, |s| {
+                                    s.add_bus(&format!("Bus {}", buses + 1));
+                                });
+                            }
+                        },
+                    ))),
             )
     }
 

@@ -374,11 +374,11 @@ fn led_segments(level: f32, hold: f32) -> Vec<Div> {
                 .w_full()
                 .h(relative(step))
                 .py(px(1.))
-                .child(
-                    div()
-                        .size_full()
-                        .bg(rgb(if lit { color } else { dim(color) })),
-                )
+                .child(div().size_full().rounded(px(2.)).bg(rgb(if lit {
+                    color
+                } else {
+                    dim(color)
+                })))
         })
         .collect()
 }

@@ -1,6 +1,6 @@
 use crate::{
     mixer_view::MixerView, patchbay::PatchbayView, settings_model::SettingsModel, theme,
-    widgets::button::button, Tab, TrayEvent, UiOptions,
+    widgets::nav::seg_tab, Tab, TrayEvent, UiOptions,
 };
 use flupmix_core::{config, presets, settings, EngineHandle, MixerState};
 use gpui::{
@@ -242,73 +242,114 @@ impl Render for RootView {
             }))
             .child(
                 div()
-                    .h(px(68.))
-                    .flex_none()
+                    .flex_1()
+                    .min_w_0()
                     .flex()
-                    .items_center()
-                    .gap_4()
-                    .px_6()
-                    .border_b_1()
-                    .border_color(rgb(theme::colors().border))
+                    .flex_col()
                     .child(
                         div()
+                            .h(px(56.))
+                            .flex_none()
                             .flex()
-                            .items_end()
-                            .mr_6()
-                            .text_2xl()
-                            .font_weight(gpui::FontWeight::BOLD)
-                            .child("flup")
-                            // Square dot on the lower half of the x-height, as in the wordmark.
+                            .items_center()
+                            .gap_2()
+                            .px_6()
+                            .border_b_1()
+                            .border_color(rgb(theme::colors().border))
+                            .text_sm()
+                            .child(
+                                // Wordmark: square dot on the lower half of the x-height.
+                                div()
+                                    .flex()
+                                    .items_end()
+                                    .mr_4()
+                                    .text_2xl()
+                                    .font_weight(gpui::FontWeight::BOLD)
+                                    .child("flup")
+                                    .child(
+                                        div()
+                                            .size(px(4.))
+                                            .mx(px(3.))
+                                            .mb(px(15.))
+                                            .bg(rgb(theme::colors().primary)),
+                                    )
+                                    .child(
+                                        div().text_color(rgb(theme::colors().primary)).child("mix"),
+                                    ),
+                            )
                             .child(
                                 div()
-                                    .size(px(4.))
-                                    .mx(px(3.))
-                                    .mb(px(15.))
-                                    .bg(rgb(theme::colors().primary)),
+                                    .flex()
+                                    .items_center()
+                                    .gap_1()
+                                    .p(px(3.))
+                                    .rounded(px(8.))
+                                    .border_1()
+                                    .border_color(rgb(theme::colors().border))
+                                    .bg(rgb(theme::colors().card))
+                                    .child(
+                                        seg_tab(
+                                            "mixer-tab",
+                                            "Mixer",
+                                            "Ctrl 1",
+                                            self.tab == Tab::Mixer,
+                                        )
+                                        .on_click(
+                                            cx.listener(|this, _, window, cx| {
+                                                this.select_tab(Tab::Mixer, window, cx)
+                                            }),
+                                        ),
+                                    )
+                                    .child(
+                                        seg_tab(
+                                            "patchbay-tab",
+                                            "Patchbay",
+                                            "Ctrl 2",
+                                            self.tab == Tab::Patchbay,
+                                        )
+                                        .on_click(
+                                            cx.listener(|this, _, window, cx| {
+                                                this.select_tab(Tab::Patchbay, window, cx)
+                                            }),
+                                        ),
+                                    ),
                             )
-                            .child(div().text_color(rgb(theme::colors().primary)).child("mix")),
+                            .child(div().flex_1())
+                            .child(
+                                div()
+                                    .flex()
+                                    .items_center()
+                                    .gap_2()
+                                    .rounded(px(6.))
+                                    .px_2()
+                                    .py_1()
+                                    .text_xs()
+                                    .border_1()
+                                    .border_color(rgb(theme::colors().border))
+                                    .text_color(rgb(if self.connected {
+                                        theme::colors().foreground
+                                    } else {
+                                        theme::colors().muted_foreground
+                                    }))
+                                    .child(div().size(px(6.)).rounded_full().bg(rgb(
+                                        if self.connected {
+                                            theme::colors().success
+                                        } else {
+                                            theme::colors().muted_foreground
+                                        },
+                                    )))
+                                    .child(if self.connected {
+                                        "PipeWire connected"
+                                    } else {
+                                        "Connecting…"
+                                    }),
+                            ),
                     )
-                    .child(
-                        button("mixer-tab", "Mixer", self.tab == Tab::Mixer).on_click(cx.listener(
-                            |this, _, window, cx| this.select_tab(Tab::Mixer, window, cx),
-                        )),
-                    )
-                    .child(
-                        button("patchbay-tab", "Patchbay", self.tab == Tab::Patchbay).on_click(
-                            cx.listener(|this, _, window, cx| {
-                                this.select_tab(Tab::Patchbay, window, cx)
-                            }),
-                        ),
-                    )
-                    .child(div().flex_1())
-                    .child(
-                        div()
-                            .rounded_full()
-                            .px_3()
-                            .py_2()
-                            .text_xs()
-                            .border_1()
-                            .border_color(rgb(if self.connected {
-                                theme::colors().success
-                            } else {
-                                theme::colors().border
-                            }))
-                            .text_color(rgb(if self.connected {
-                                theme::colors().success
-                            } else {
-                                theme::colors().muted_foreground
-                            }))
-                            .child(if self.connected {
-                                "● PipeWire connected"
-                            } else {
-                                "● Connecting…"
-                            }),
-                    ),
+                    .child(div().flex_1().min_h_0().child(match self.tab {
+                        Tab::Patchbay => self.patchbay.clone().into_any_element(),
+                        Tab::Mixer => self.mixer.clone().into_any_element(),
+                    })),
             )
-            .child(div().flex_1().min_h_0().child(match self.tab {
-                Tab::Patchbay => self.patchbay.clone().into_any_element(),
-                Tab::Mixer => self.mixer.clone().into_any_element(),
-            }))
     }
 }
 

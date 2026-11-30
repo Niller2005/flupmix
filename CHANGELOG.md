@@ -7,6 +7,9 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+- Mixer and Patchbay are a segmented tab control beside the wordmark (Ctrl+1 and Ctrl+2 hints), with the PipeWire status as a small pill. Input and bus counters are grouped controls, and LED meter segments have rounded corners.
+
 ## [0.5.4] - 2026-11-30
 
 ### Changed

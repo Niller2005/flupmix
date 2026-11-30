@@ -1,5 +1,6 @@
 pub(crate) mod button;
 pub(crate) mod fader;
+pub(crate) mod nav;
 pub(crate) mod send_slider;
 pub(crate) mod text_field;
 
