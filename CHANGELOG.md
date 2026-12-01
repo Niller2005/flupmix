@@ -7,6 +7,8 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-01
+
 ### Added
 - Release workflow bumps the AUR PKGBUILDs and `.SRCINFO` after each stable release and, with an `AUR_SSH_KEY` secret, publishes them to the AUR.
 
@@ -97,7 +99,8 @@ First release.
 - TOML persistence in `~/.config/flupmix/config.toml`, system tray (StatusNotifierItem) with keep-running on window close.
 - Desktop entry, icon and `install.sh` for per-user installation.
 
-[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.6...HEAD
+[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.7...HEAD
+[0.5.7]: https://github.com/Niller2005/flupmix/compare/v0.5.6...v0.5.7
 [0.5.6]: https://github.com/Niller2005/flupmix/compare/v0.5.5...v0.5.6
 [0.5.5]: https://github.com/Niller2005/flupmix/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/Niller2005/flupmix/compare/v0.5.3...v0.5.4
