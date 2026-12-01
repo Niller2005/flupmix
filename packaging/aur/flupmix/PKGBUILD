@@ -1,6 +1,6 @@
 # Maintainer: Niller2005 <https://github.com/Niller2005>
 pkgname=flupmix
-pkgver=0.5.5
+pkgver=0.5.6
 pkgrel=1
 pkgdesc='Voicemeeter-style audio mixer for PipeWire with a GPUI interface'
 arch=('x86_64')
@@ -12,7 +12,7 @@ makedepends=('cargo' 'clang' 'cmake' 'pkgconf')
 optdepends=('libappindicator-gtk3: tray support on some desktops')
 options=('!lto' '!debug')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('192f92e2487a45ad222b3d6dfb29e313ebcf44b203f0bcb17239305dd5ea7c04')
+sha256sums=('c61a753de7f5a859c7fa7ff2be56fe4568da9e1ca89bca5f4b3611cb3f7ebaf4')
 
 prepare() {
   cd "$pkgname-$pkgver"
