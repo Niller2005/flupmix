@@ -1,6 +1,6 @@
 pkgbase = flupmix
 	pkgdesc = Voicemeeter-style audio mixer for PipeWire with a GPUI interface
-	pkgver = 0.5.6
+	pkgver = 0.5.7
 	pkgrel = 1
 	url = https://github.com/Niller2005/flupmix
 	arch = x86_64
@@ -22,7 +22,7 @@ pkgbase = flupmix
 	optdepends = libappindicator-gtk3: tray support on some desktops
 	options = !lto
 	options = !debug
-	source = flupmix-0.5.6.tar.gz::https://github.com/Niller2005/flupmix/archive/refs/tags/v0.5.6.tar.gz
-	sha256sums = c61a753de7f5a859c7fa7ff2be56fe4568da9e1ca89bca5f4b3611cb3f7ebaf4
+	source = flupmix-0.5.7.tar.gz::https://github.com/Niller2005/flupmix/archive/refs/tags/v0.5.7.tar.gz
+	sha256sums = 90990ca487c682314d3d5e5df9e781f67275432fe594298b1ebd98bc2a851fa5
 
 pkgname = flupmix

@@ -164,7 +164,7 @@ jobs:
           git push origin HEAD:main
       - name: Publish flupmix to the AUR
         if: env.AUR_SSH_KEY != ''
-        uses: KSXGitHub/github-actions-deploy-aur@v4
+        uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
         with:
           pkgname: flupmix
           pkgbuild: packaging/aur/flupmix/PKGBUILD
@@ -176,7 +176,7 @@ jobs:
           test: false
       - name: Publish flupmix-bin to the AUR
         if: env.AUR_SSH_KEY != ''
-        uses: KSXGitHub/github-actions-deploy-aur@v4
+        uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
         with:
           pkgname: flupmix-bin
           pkgbuild: packaging/aur/flupmix-bin/PKGBUILD
