@@ -7,6 +7,9 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+- Release workflow bumps the AUR PKGBUILDs and `.SRCINFO` after each stable release and, with an `AUR_SSH_KEY` secret, publishes them to the AUR.
+
 ## [0.5.6] - 2026-12-01
 
 ### Changed

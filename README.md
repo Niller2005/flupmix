@@ -106,6 +106,10 @@ AppImage with that changelog section as the release notes. Prepare release needs
 a `RELEASE_TOKEN` repository secret (a fine-grained token with *Contents:
 read and write*), because pushes made with the default token don't start other
 workflows. You can also do the same steps by hand and push the tag yourself.
+After publishing a stable release, the workflow also bumps the PKGBUILDs in
+`packaging/aur` on `main` and, when an `AUR_SSH_KEY` repository secret (the
+private key of your AUR account) exists, pushes `flupmix` and `flupmix-bin` to the
+AUR. Without the secret it only commits the PKGBUILDs.
 
 </details>
 

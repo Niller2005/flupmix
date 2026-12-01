@@ -123,3 +123,66 @@ jobs:
           body_path: release-notes.md
           prerelease: ${{ needs.meta.outputs.prerelease == 'true' }}
           files: dist/*
+
+  aur:
+    name: Update AUR packages
+    needs: [meta, publish]
+    if: needs.meta.outputs.prerelease == 'false'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Update PKGBUILDs
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.meta.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bin_sha="$(gh release download "$TAG" -p "flupmix-$TAG-x86_64-linux.tar.gz.sha256" -O - | cut -d' ' -f1)"
+          src_sha="$(curl -fsSL "https://github.com/$GITHUB_REPOSITORY/archive/refs/tags/$TAG.tar.gz" | sha256sum | cut -d' ' -f1)"
+          python3 .github/scripts/update_aur.py "$VERSION" --bin-sha "$bin_sha" --src-sha "$src_sha"
+      - name: Regenerate .SRCINFO
+        run: |
+          for pkg in flupmix flupmix-bin; do
+            docker run --rm -v "$PWD/packaging/aur/$pkg:/pkg" archlinux:base-devel bash -c '
+              useradd -m builder && cp -r /pkg /home/builder/pkg && chown -R builder /home/builder/pkg &&
+              su builder -c "cd ~/pkg && makepkg --printsrcinfo" > /pkg/.SRCINFO'
+          done
+      - name: Commit to main
+        run: |
+          if git diff --quiet; then echo "PKGBUILDs already current"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packaging/aur
+          git commit -m "build(aur): bump PKGBUILDs to ${{ needs.meta.outputs.version }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish flupmix to the AUR
+        if: env.AUR_SSH_KEY != ''
+        uses: KSXGitHub/github-actions-deploy-aur@v4
+        with:
+          pkgname: flupmix
+          pkgbuild: packaging/aur/flupmix/PKGBUILD
+          commit_username: Niller2005
+          commit_email: ${{ github.repository_owner }}@users.noreply.github.com
+          ssh_private_key: ${{ env.AUR_SSH_KEY }}
+          commit_message: Update to ${{ needs.meta.outputs.version }}
+          updpkgsums: false
+          test: false
+      - name: Publish flupmix-bin to the AUR
+        if: env.AUR_SSH_KEY != ''
+        uses: KSXGitHub/github-actions-deploy-aur@v4
+        with:
+          pkgname: flupmix-bin
+          pkgbuild: packaging/aur/flupmix-bin/PKGBUILD
+          commit_username: Niller2005
+          commit_email: ${{ github.repository_owner }}@users.noreply.github.com
+          ssh_private_key: ${{ env.AUR_SSH_KEY }}
+          commit_message: Update to ${{ needs.meta.outputs.version }}
+          updpkgsums: false
+          test: false
