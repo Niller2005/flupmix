@@ -7,6 +7,8 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.5.6] - 2026-12-01
+
 ### Changed
 - README hero, section headers and signal-flow diagram use the flup brand palette (teal on `#080808`, square dot wordmark, flat surfaces).
 - Popups no longer cast a shadow and the connection status dot is square, per the flup brand rules.
@@ -92,7 +94,8 @@ First release.
 - TOML persistence in `~/.config/flupmix/config.toml`, system tray (StatusNotifierItem) with keep-running on window close.
 - Desktop entry, icon and `install.sh` for per-user installation.
 
-[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.5...HEAD
+[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.6...HEAD
+[0.5.6]: https://github.com/Niller2005/flupmix/compare/v0.5.5...v0.5.6
 [0.5.5]: https://github.com/Niller2005/flupmix/compare/v0.5.4...v0.5.5
 [0.5.4]: https://github.com/Niller2005/flupmix/compare/v0.5.3...v0.5.4
 [0.5.3]: https://github.com/Niller2005/flupmix/compare/v0.5.2...v0.5.3
