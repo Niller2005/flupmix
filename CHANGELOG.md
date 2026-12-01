@@ -7,6 +7,11 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+- README hero, section headers and signal-flow diagram use the flup brand palette (teal on `#080808`, square dot wordmark, flat surfaces).
+- Popups no longer cast a shadow and the connection status dot is square, per the flup brand rules.
+- Virtual node names use the lowercase brand spelling (`flupmix Game`).
+
 ## [0.5.5] - 2026-11-30
 
 ### Changed

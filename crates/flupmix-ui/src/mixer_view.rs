@@ -966,7 +966,6 @@ impl MixerView {
                     .border_1()
                     .border_color(rgb(theme::colors().border))
                     .bg(rgb(theme::colors().popover))
-                    .shadow_lg()
                     .on_mouse_down_out(cx.listener(|this, _, _, cx| {
                         this.menu = None;
                         cx.notify();

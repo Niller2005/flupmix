@@ -1,79 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc">
   <title id="title">flupmix</title>
   <desc id="desc">flup·mix: a Voicemeeter-style audio mixer for Linux built on PipeWire, shown as five input strips feeding a hardware bus and a virtual microphone bus.</desc>
-  <rect width="1200" height="400" rx="26" fill="#080808"/>
-  <rect x="0.5" y="0.5" width="1199" height="399" rx="25.5" fill="none" stroke="#3d3f42"/>
+  <rect width="1200" height="400" rx="16" fill="#080808"/>
+  <rect x="0.5" y="0.5" width="1199" height="399" rx="15.5" fill="none" stroke="#3d3f42"/>
   <g id="title-block">
-    <text x="56" y="92" font-family="'Geist Mono', ui-monospace, monospace" font-size="18" letter-spacing="1.5" fill="#a9adb5">LINUX  ·  PIPEWIRE  ·  RUST + GPUI</text>
-    <svg x="45" y="113" width="412.2" height="110" viewBox="0 0 4122.45 1100" role="img" aria-label="flup·mix"><g transform="translate(74.21 830) scale(1 -1)"><path transform="translate(0 0)" d="M123.771 0V542.839Q123.771 622.038 166.748 666.019Q209.725 710 300.428 710H415.1V597.847H333.359Q302.359 597.847 288.355 582.343Q274.352 566.839 274.352 536.091V0ZM45.7861 423.832V535.985H407.352V423.832Z" fill="#ffffff"/><path transform="translate(407 0)" d="M205.599 0Q140.4 0 103 32.9996Q65.6006 65.9993 65.6006 139.598V710H215.598V155.598Q215.598 132.398 226.798 122.098Q237.998 111.798 258.797 111.798H294.598V0Z" fill="#ffffff"/><path transform="translate(680 0)" d="M242 -12Q159.401 -12 112.501 41.5Q65.6006 95 65.6006 190.8V536H215.598V226.399Q215.598 164.399 234.998 135.698Q254.399 106.998 295.199 106.998Q341.4 106.998 366.6 138.499Q391.801 169.999 391.801 233.199V536H541.798V0H405.4L401.201 154.399L419.6 150.399Q408.4 69.7996 363.4 28.8998Q318.4 -12 242 -12Z" fill="#ffffff"/><path transform="translate(1247 0)" d="M65.6006 -150V536H210.198L213.398 422.6L200.798 428Q220.798 486.4 265.798 517.2Q310.798 548 371.198 548Q445.998 548 496.198 510.8Q546.398 473.6 571.798 410.3Q597.198 347 597.198 268Q597.198 189.6 571.498 126Q545.798 62.4001 495.298 25.2001Q444.798 -12 369.998 -12Q330.798 -12 296.798 2.29999Q262.798 16.6 238.298 42.7999Q213.798 68.9999 202.998 104.8L215.598 112.8V-150ZM328.999 103.399Q381.8 103.399 412.2 147.299Q442.601 191.199 442.601 268Q442.601 344.801 412.2 388.701Q381.8 432.601 328.999 432.601Q293.799 432.601 268.399 414.201Q242.998 395.801 229.298 359.001Q215.598 322.2 215.598 268Q215.598 213.799 229.098 176.999Q242.598 140.199 268.199 121.799Q293.799 103.399 328.999 103.399Z" fill="#ffffff"/><rect x="1972.84" y="268" width="155.2" height="155.2" fill="#35ffdc"/><path transform="translate(2223.23 0)" d="M65.6006 0V536H200.798L205.598 406.8L192.398 413.199Q202.598 456 225.098 486Q247.598 516 279.698 532Q311.798 548 349.998 548Q417.198 548 458.598 509.1Q499.999 470.2 511.599 404L493.199 403.2Q502.399 450.4 524.799 482.5Q547.198 514.6 580.299 531.3Q613.399 548 654.399 548Q709.599 548 749.799 524.8Q789.999 501.6 812.099 456.3Q834.198 411 834.198 344.6V0H684.201V303.201Q684.201 366.201 664.901 397.601Q645.6 429.002 603.2 429.002Q575.8 429.002 556.699 414.001Q537.599 399.001 527.399 370.301Q517.198 341.601 517.198 300.801V0H381.601V300.801Q381.601 363.401 363.8 396.201Q346 429.002 301.999 429.002Q274.599 429.002 255.499 414.001Q236.398 399.001 225.998 370.101Q215.598 341.201 215.598 300.801V0Z" fill="#35ffdc"/><path transform="translate(3083.23 0)" d="M65.6006 0V536H215.598V0ZM63.0006 601.6V722.4H218.198V601.6Z" fill="#35ffdc"/><path transform="translate(3324.23 0)" d="M45.8 0 236.6 272 51.0002 536H210.198L324.599 363.599L436.2 536H598.597L413.797 271.2L603.997 0H444.8L326.999 181.601L208.198 0Z" fill="#35ffdc"/></g></svg>
-    <text x="56" y="252" font-family="'Geist', ui-sans-serif, system-ui, sans-serif" font-size="27" fill="#a9adb5">Voicemeeter-style mixing for Linux,</text>
-    <text x="56" y="288" font-family="'Geist', ui-sans-serif, system-ui, sans-serif" font-size="27" fill="#a9adb5">built on PipeWire, a fader for every app.</text>
-    <text x="56" y="346" font-family="'Geist Mono', ui-monospace, monospace" font-size="18" letter-spacing="1" fill="#35ffdc">STRIPS → MIXER → BUSES</text>
+    <text x="56" y="92" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1.5" fill="#a9adb5">LINUX  ·  PIPEWIRE  ·  RUST + GPUI</text>
+    <g transform="translate(40 96) scale(0.115)"><g transform="translate(74.21 830) scale(1 -1)"><path transform="translate(0 0)" d="M123.771 0V542.839Q123.771 622.038 166.748 666.019Q209.725 710 300.428 710H415.1V597.847H333.359Q302.359 597.847 288.355 582.343Q274.352 566.839 274.352 536.091V0ZM45.7861 423.832V535.985H407.352V423.832Z" fill="#ffffff"/><path transform="translate(407 0)" d="M205.599 0Q140.4 0 103 32.9996Q65.6006 65.9993 65.6006 139.598V710H215.598V155.598Q215.598 132.398 226.798 122.098Q237.998 111.798 258.797 111.798H294.598V0Z" fill="#ffffff"/><path transform="translate(680 0)" d="M242 -12Q159.401 -12 112.501 41.5Q65.6006 95 65.6006 190.8V536H215.598V226.399Q215.598 164.399 234.998 135.698Q254.399 106.998 295.199 106.998Q341.4 106.998 366.6 138.499Q391.801 169.999 391.801 233.199V536H541.798V0H405.4L401.201 154.399L419.6 150.399Q408.4 69.7996 363.4 28.8998Q318.4 -12 242 -12Z" fill="#ffffff"/><path transform="translate(1247 0)" d="M65.6006 -150V536H210.198L213.398 422.6L200.798 428Q220.798 486.4 265.798 517.2Q310.798 548 371.198 548Q445.998 548 496.198 510.8Q546.398 473.6 571.798 410.3Q597.198 347 597.198 268Q597.198 189.6 571.498 126Q545.798 62.4001 495.298 25.2001Q444.798 -12 369.998 -12Q330.798 -12 296.798 2.29999Q262.798 16.6 238.298 42.7999Q213.798 68.9999 202.998 104.8L215.598 112.8V-150ZM328.999 103.399Q381.8 103.399 412.2 147.299Q442.601 191.199 442.601 268Q442.601 344.801 412.2 388.701Q381.8 432.601 328.999 432.601Q293.799 432.601 268.399 414.201Q242.998 395.801 229.298 359.001Q215.598 322.2 215.598 268Q215.598 213.799 229.098 176.999Q242.598 140.199 268.199 121.799Q293.799 103.399 328.999 103.399Z" fill="#ffffff"/><rect x="1972.84" y="268" width="155.2" height="155.2" fill="#35ffdc"/><path transform="translate(2223.23 0)" d="M65.6006 0V536H200.798L205.598 406.8L192.398 413.199Q202.598 456 225.098 486Q247.598 516 279.698 532Q311.798 548 349.998 548Q417.198 548 458.598 509.1Q499.999 470.2 511.599 404L493.199 403.2Q502.399 450.4 524.799 482.5Q547.198 514.6 580.299 531.3Q613.399 548 654.399 548Q709.599 548 749.799 524.8Q789.999 501.6 812.099 456.3Q834.198 411 834.198 344.6V0H684.201V303.201Q684.201 366.201 664.901 397.601Q645.6 429.002 603.2 429.002Q575.8 429.002 556.699 414.001Q537.599 399.001 527.399 370.301Q517.198 341.601 517.198 300.801V0H381.601V300.801Q381.601 363.401 363.8 396.201Q346 429.002 301.999 429.002Q274.599 429.002 255.499 414.001Q236.398 399.001 225.998 370.101Q215.598 341.201 215.598 300.801V0Z" fill="#35ffdc"/><path transform="translate(3083.23 0)" d="M65.6006 0V536H215.598V0ZM63.0006 601.6V722.4H218.198V601.6Z" fill="#35ffdc"/><path transform="translate(3324.23 0)" d="M45.8 0 236.6 272 51.0002 536H210.198L324.599 363.599L436.2 536H598.597L413.797 271.2L603.997 0H444.8L326.999 181.601L208.198 0Z" fill="#35ffdc"/></g></g>
+    <text x="56" y="252" font-family="Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" fill="#a9adb5">Voicemeeter-style mixing for Linux,</text>
+    <text x="56" y="288" font-family="Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" fill="#a9adb5">built on PipeWire, a fader for every app.</text>
+    <text x="56" y="346" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1" fill="#1d9c86">STRIPS → MIXER → BUSES</text>
   </g>
-  <text x="626" y="58" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" letter-spacing="1.5" fill="#a9adb5">INPUTS</text>
-  <text x="1016" y="58" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" letter-spacing="1.5" fill="#a9adb5">BUSES</text>
+  <text x="626" y="58" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="1.5" fill="#a9adb5">INPUTS</text>
+  <text x="1016" y="58" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="1.5" fill="#a9adb5">BUSES</text>
     <g id="strip-1">
-      <rect x="626" y="72" width="62" height="270" rx="12" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
-      <rect x="642" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="626" y="72" width="62" height="270" rx="10" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
+      <rect x="642" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="635" y="169" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="660" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="672" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="657.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#a9adb5">MIC</text>
+      <rect x="660" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="672" y="106" width="8" height="192" fill="#080808"/>
+      <text x="657.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#a9adb5">MIC</text>
     </g>
     <g id="strip-2">
-      <rect x="698" y="72" width="62" height="270" rx="12" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
-      <rect x="714" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="698" y="72" width="62" height="270" rx="10" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
+      <rect x="714" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="707" y="196" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="732" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="744" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="729.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#a9adb5">GAME</text>
+      <rect x="732" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="744" y="106" width="8" height="192" fill="#080808"/>
+      <text x="729.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#a9adb5">GAME</text>
     </g>
     <g id="strip-3">
-      <rect x="770" y="72" width="62" height="270" rx="12" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
-      <rect x="786" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="770" y="72" width="62" height="270" rx="10" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
+      <rect x="786" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="779" y="177" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="804" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="816" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="801.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#a9adb5">MUSIC</text>
+      <rect x="804" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="816" y="106" width="8" height="192" fill="#080808"/>
+      <text x="801.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#a9adb5">MUSIC</text>
     </g>
     <g id="strip-4">
-      <rect x="842" y="72" width="62" height="270" rx="12" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
-      <rect x="858" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="842" y="72" width="62" height="270" rx="10" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
+      <rect x="858" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="851" y="188" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="876" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="888" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="873.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#a9adb5">WEB</text>
+      <rect x="876" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="888" y="106" width="8" height="192" fill="#080808"/>
+      <text x="873.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#a9adb5">WEB</text>
     </g>
     <g id="strip-5">
-      <rect x="914" y="72" width="62" height="270" rx="12" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
-      <rect x="930" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="914" y="72" width="62" height="270" rx="10" fill="#121314" stroke="#3d3f42" stroke-width="1.5"/>
+      <rect x="930" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="923" y="211" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="948" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="960" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="945.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#a9adb5">COMMS</text>
+      <rect x="948" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="960" y="106" width="8" height="192" fill="#080808"/>
+      <text x="945.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#a9adb5">COMMS</text>
     </g>
     <g id="strip-6">
-      <rect x="1016" y="72" width="62" height="270" rx="12" fill="#292a2b" stroke="#35ffdc" stroke-width="2"/>
-      <rect x="1032" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="1016" y="72" width="62" height="270" rx="10" fill="#0c2a26" stroke="#35ffdc" stroke-width="2"/>
+      <rect x="1032" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="1025" y="206" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="1050" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="1062" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="1047.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#35ffdc">HW</text>
+      <rect x="1050" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="1062" y="106" width="8" height="192" fill="#080808"/>
+      <text x="1047.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#35ffdc">HW</text>
     </g>
     <g id="strip-7">
-      <rect x="1088" y="72" width="62" height="270" rx="12" fill="#292a2b" stroke="#35ffdc" stroke-width="2"/>
-      <rect x="1104" y="106" width="4" height="192" rx="2" fill="#8a8f9c"/>
+      <rect x="1088" y="72" width="62" height="270" rx="10" fill="#0c2a26" stroke="#35ffdc" stroke-width="2"/>
+      <rect x="1104" y="106" width="4" height="192" fill="#292a2b"/>
       <rect x="1097" y="158" width="18" height="12" rx="3" fill="#f2f2f2"/>
-      <rect x="1122" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <rect x="1134" y="106" width="8" height="192" rx="2" fill="#292a2b"/>
-      <text x="1119.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#35ffdc">VMIC</text>
+      <rect x="1122" y="106" width="8" height="192" fill="#080808"/>
+      <rect x="1134" y="106" width="8" height="192" fill="#080808"/>
+      <text x="1119.0" y="326" text-anchor="middle" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#35ffdc">VMIC</text>
     </g>
-    <g id="meters-1"><rect x="660" y="240" width="8" height="58" rx="2" fill="#8cc85f"/><rect x="660" y="233" width="8" height="2" fill="#f2f2f2"/><rect x="672" y="244" width="8" height="54" rx="2" fill="#8cc85f"/><rect x="672" y="237" width="8" height="2" fill="#f2f2f2"/></g>
-    <g id="meters-2"><rect x="732" y="179" width="8" height="119" rx="2" fill="#8cc85f"/><rect x="732" y="172" width="8" height="2" fill="#f2f2f2"/><rect x="744" y="187" width="8" height="111" rx="2" fill="#8cc85f"/><rect x="744" y="180" width="8" height="2" fill="#f2f2f2"/></g>
-    <g id="meters-3"><rect x="804" y="156" width="8" height="4" rx="2" fill="#ffb86c"/><rect x="804" y="160" width="8" height="138" fill="#8cc85f"/><rect x="804" y="149" width="8" height="2" fill="#f2f2f2"/><rect x="816" y="166" width="8" height="132" rx="2" fill="#8cc85f"/><rect x="816" y="159" width="8" height="2" fill="#f2f2f2"/></g>
-    <g id="meters-4"><rect x="876" y="206" width="8" height="92" rx="2" fill="#8cc85f"/><rect x="876" y="199" width="8" height="2" fill="#f2f2f2"/><rect x="888" y="212" width="8" height="86" rx="2" fill="#8cc85f"/><rect x="888" y="205" width="8" height="2" fill="#f2f2f2"/></g>
-    <g id="meters-5"><rect x="948" y="141" width="8" height="19" rx="2" fill="#ffb86c"/><rect x="948" y="160" width="8" height="138" fill="#8cc85f"/><rect x="948" y="134" width="8" height="2" fill="#f2f2f2"/><rect x="960" y="152" width="8" height="8" rx="2" fill="#ffb86c"/><rect x="960" y="160" width="8" height="138" fill="#8cc85f"/><rect x="960" y="145" width="8" height="2" fill="#f2f2f2"/></g>
-    <g id="meters-6"><rect x="1050" y="164" width="8" height="134" rx="2" fill="#8cc85f"/><rect x="1050" y="157" width="8" height="2" fill="#f2f2f2"/><rect x="1062" y="173" width="8" height="125" rx="2" fill="#8cc85f"/><rect x="1062" y="166" width="8" height="2" fill="#f2f2f2"/></g>
-    <g id="meters-7"><rect x="1122" y="183" width="8" height="115" rx="2" fill="#8cc85f"/><rect x="1122" y="176" width="8" height="2" fill="#f2f2f2"/><rect x="1134" y="191" width="8" height="107" rx="2" fill="#8cc85f"/><rect x="1134" y="184" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-1"><rect x="660" y="240" width="8" height="58" fill="#8cc85f"/><rect x="660" y="233" width="8" height="2" fill="#f2f2f2"/><rect x="672" y="244" width="8" height="54" fill="#8cc85f"/><rect x="672" y="237" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-2"><rect x="732" y="179" width="8" height="119" fill="#8cc85f"/><rect x="732" y="172" width="8" height="2" fill="#f2f2f2"/><rect x="744" y="187" width="8" height="111" fill="#8cc85f"/><rect x="744" y="180" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-3"><rect x="804" y="156" width="8" height="4" fill="#ffb86c"/><rect x="804" y="160" width="8" height="138" fill="#8cc85f"/><rect x="804" y="149" width="8" height="2" fill="#f2f2f2"/><rect x="816" y="166" width="8" height="132" fill="#8cc85f"/><rect x="816" y="159" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-4"><rect x="876" y="206" width="8" height="92" fill="#8cc85f"/><rect x="876" y="199" width="8" height="2" fill="#f2f2f2"/><rect x="888" y="212" width="8" height="86" fill="#8cc85f"/><rect x="888" y="205" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-5"><rect x="948" y="141" width="8" height="19" fill="#ffb86c"/><rect x="948" y="160" width="8" height="138" fill="#8cc85f"/><rect x="948" y="134" width="8" height="2" fill="#f2f2f2"/><rect x="960" y="152" width="8" height="8" fill="#ffb86c"/><rect x="960" y="160" width="8" height="138" fill="#8cc85f"/><rect x="960" y="145" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-6"><rect x="1050" y="164" width="8" height="134" fill="#8cc85f"/><rect x="1050" y="157" width="8" height="2" fill="#f2f2f2"/><rect x="1062" y="173" width="8" height="125" fill="#8cc85f"/><rect x="1062" y="166" width="8" height="2" fill="#f2f2f2"/></g>
+    <g id="meters-7"><rect x="1122" y="183" width="8" height="115" fill="#8cc85f"/><rect x="1122" y="176" width="8" height="2" fill="#f2f2f2"/><rect x="1134" y="191" width="8" height="107" fill="#8cc85f"/><rect x="1134" y="184" width="8" height="2" fill="#f2f2f2"/></g>
 
 </svg>

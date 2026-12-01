@@ -331,13 +331,11 @@ impl Render for RootView {
                                     } else {
                                         theme::colors().muted_foreground
                                     }))
-                                    .child(div().size(px(6.)).rounded_full().bg(rgb(
-                                        if self.connected {
-                                            theme::colors().success
-                                        } else {
-                                            theme::colors().muted_foreground
-                                        },
-                                    )))
+                                    .child(div().size(px(6.)).bg(rgb(if self.connected {
+                                        theme::colors().success
+                                    } else {
+                                        theme::colors().muted_foreground
+                                    })))
                                     .child(if self.connected {
                                         "PipeWire connected"
                                     } else {

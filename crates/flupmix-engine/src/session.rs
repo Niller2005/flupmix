@@ -607,11 +607,11 @@ fn ensure_virtual_nodes(conn: &mut Conn, state: &MixerState) {
     {
         wanted.insert(
             strip_node_name(s.id),
-            (format!("Flupmix {}", s.name), false),
+            (format!("flupmix {}", s.name), false),
         );
     }
     for b in &state.buses {
-        wanted.insert(bus_node_name(b.id), (format!("Flupmix {}", b.name), true));
+        wanted.insert(bus_node_name(b.id), (format!("flupmix {}", b.name), true));
     }
 
     let stale: Vec<String> = conn

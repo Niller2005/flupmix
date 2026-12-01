@@ -120,7 +120,7 @@ impl MixerFilter {
     pub fn new(core: &Core, controls: Arc<Controls>, shared: Arc<Shared>) -> Result<Self, String> {
         let props = properties! {
             "node.name" => MIXER_NODE,
-            "node.description" => "Flupmix mixer",
+            "node.description" => "flupmix mixer",
             "media.type" => "Audio",
             "media.category" => "Filter",
             "media.role" => "DSP",
