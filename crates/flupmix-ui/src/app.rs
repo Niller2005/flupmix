@@ -4,7 +4,7 @@ use crate::{
 };
 use flupmix_core::{config, presets, settings, EngineHandle, MixerState};
 use gpui::{
-    div, prelude::*, px, rgb, size, App, Bounds, Context, Entity, FocusHandle, Render, Task,
+    div, img, prelude::*, px, rgb, size, App, Bounds, Context, Entity, FocusHandle, Render, Task,
     Window, WindowBounds, WindowHandle, WindowOptions,
 };
 use std::{sync::mpsc::Receiver, time::Duration};
@@ -210,6 +210,10 @@ fn shortcut_index(key: &str) -> Option<usize> {
 
 impl Render for RootView {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let lockup = match self.model.read(cx).settings.read(cx).values.palette {
+            settings::Palette::Dark => "flup-mix.lockup.dark.svg",
+            settings::Palette::Light => "flup-mix.lockup.light.svg",
+        };
         div()
             .size_full()
             .flex()
@@ -258,24 +262,13 @@ impl Render for RootView {
                             .border_color(rgb(theme::colors().border))
                             .text_sm()
                             .child(
-                                // Wordmark: square dot on the lower half of the x-height.
-                                div()
-                                    .flex()
-                                    .items_end()
-                                    .mr_4()
-                                    .text_2xl()
-                                    .font_weight(gpui::FontWeight::BOLD)
-                                    .child("flup")
-                                    .child(
-                                        div()
-                                            .size(px(4.))
-                                            .mx(px(3.))
-                                            .mb(px(15.))
-                                            .bg(rgb(theme::colors().primary)),
-                                    )
-                                    .child(
-                                        div().text_color(rgb(theme::colors().primary)).child("mix"),
-                                    ),
+                                // Keep the former 24px-type wordmark's 102×32 header slot.
+                                // img preserves the SVG's ink and teal; svg() uses a tint mask.
+                                img(lockup)
+                                    .w(px(102.))
+                                    .h(px(32.))
+                                    .flex_none()
+                                    .mr_4(),
                             )
                             .child(
                                 div()
