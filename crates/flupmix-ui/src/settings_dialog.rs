@@ -97,7 +97,7 @@ fn row(label: &'static str) -> Div {
     div()
         .flex()
         .items_center()
-        .gap_3()
+        .gap_4()
         .min_h_8()
         .child(div().flex_1().min_w_0().text_sm().child(label))
 }
@@ -248,7 +248,7 @@ impl Render for SettingsDialog {
                 div()
                     .flex()
                     .flex_col()
-                    .gap_5()
+                    .gap_6()
                     .pr_2()
                     .child(
                         div()
