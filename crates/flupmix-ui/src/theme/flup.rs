@@ -221,3 +221,9 @@ pub const FONT_SANS: &str = "Geist";
 pub const FONT_MONO: &str = "Geist Mono";
 /// 0.625rem at 16px/rem.
 pub const RADIUS: f32 = 10.0;
+pub const SPACE_1: f32 = 4.0;
+pub const SPACE_2: f32 = 8.0;
+pub const SPACE_3: f32 = 16.0;
+pub const SPACE_4: f32 = 24.0;
+pub const SPACE_5: f32 = 32.0;
+pub const SPACE_6: f32 = 48.0;

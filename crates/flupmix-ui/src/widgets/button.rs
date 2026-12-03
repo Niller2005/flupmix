@@ -1,5 +1,5 @@
 use crate::theme;
-use gpui::{div, prelude::*, px, rgb, rgba, Div, ElementId, Stateful};
+use gpui::{div, prelude::*, px, rgb, Div, ElementId, Stateful};
 
 pub(crate) fn button(
     id: impl Into<ElementId>,
@@ -15,19 +15,13 @@ pub(crate) fn tone_button(
     active: bool,
     color: u32,
 ) -> Stateful<Div> {
-    let fill = if color == theme::colors().primary {
-        rgb(theme::colors().secondary)
-    } else {
-        rgba((color << 8) | 0x33)
-    };
     div()
         .id(id)
         .flex()
         .items_center()
         .justify_center()
-        .min_h_8()
-        .px_3()
-        .py_1()
+        .h_8()
+        .px(px(theme::SPACE_3))
         .rounded(px(theme::RADIUS))
         .border_1()
         .border_color(rgb(if active {
@@ -36,9 +30,9 @@ pub(crate) fn tone_button(
             theme::colors().border
         }))
         .bg(if active {
-            fill
+            theme::soft(color)
         } else {
-            rgb(theme::colors().secondary)
+            rgb(theme::colors().card)
         })
         .text_color(rgb(if active {
             color
@@ -48,6 +42,12 @@ pub(crate) fn tone_button(
         .text_xs()
         .font_family(theme::FONT_MONO)
         .cursor_pointer()
-        .hover(move |s| s.border_color(rgb(color)).bg(fill))
+        .hover(move |s| {
+            if active {
+                s
+            } else {
+                s.bg(rgb(theme::hover()))
+            }
+        })
         .child(label.into())
 }

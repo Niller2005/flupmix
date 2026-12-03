@@ -275,8 +275,9 @@ impl Render for RootView {
                                     .flex()
                                     .items_center()
                                     .gap_1()
-                                    .p(px(3.))
-                                    .rounded(px(8.))
+                                    .h_8()
+                                    .p(px(theme::SPACE_1))
+                                    .rounded(px(theme::RADIUS))
                                     .border_1()
                                     .border_color(rgb(theme::colors().border))
                                     .bg(rgb(theme::colors().card))
@@ -312,15 +313,20 @@ impl Render for RootView {
                                 div()
                                     .flex()
                                     .items_center()
-                                    .gap_2()
-                                    .rounded(px(6.))
+                                    .gap_1()
+                                    .h(px(24.))
+                                    .rounded(px(theme::RADIUS))
                                     .px_2()
-                                    .py_1()
                                     .text_xs()
                                     .border_1()
                                     .border_color(rgb(theme::colors().border))
+                                    .bg(if self.connected {
+                                        theme::soft(theme::colors().success)
+                                    } else {
+                                        rgb(theme::colors().card)
+                                    })
                                     .text_color(rgb(if self.connected {
-                                        theme::colors().foreground
+                                        theme::colors().success
                                     } else {
                                         theme::colors().muted_foreground
                                     }))

@@ -7,13 +7,15 @@ use std::{
 };
 
 use flupmix_core::settings::Palette;
-use gpui::App;
+use gpui::{rgba, App, Rgba};
 
 #[allow(dead_code)]
 mod flup;
 
 pub(crate) use flup::Colors;
-pub use flup::{FONT_MONO, FONT_SANS, RADIUS};
+pub use flup::{
+    FONT_MONO, FONT_SANS, RADIUS, SPACE_1, SPACE_2, SPACE_3, SPACE_4, SPACE_5, SPACE_6,
+};
 
 static ACTIVE_PALETTE: AtomicU8 = AtomicU8::new(0);
 
@@ -29,6 +31,25 @@ const fn palette_index(palette: Palette) -> usize {
 /// Reads the current palette without allocating or locking.
 pub(crate) fn colors() -> &'static Colors {
     &PALETTES[ACTIVE_PALETTE.load(Ordering::Relaxed) as usize]
+}
+
+fn is_dark() -> bool {
+    ACTIVE_PALETTE.load(Ordering::Relaxed) as usize == palette_index(Palette::Dark)
+}
+
+/// Hover paints the next surface step: `popover` in dark, `secondary` in light.
+pub(crate) fn hover() -> u32 {
+    let colors = colors();
+    if is_dark() {
+        colors.popover
+    } else {
+        colors.secondary
+    }
+}
+
+/// Soft status/selection fill: the token colour mixed over the surface, 10% dark and 5% light.
+pub(crate) fn soft(color: u32) -> Rgba {
+    rgba((color << 8) | if is_dark() { 0x1a } else { 0x0d })
 }
 
 /// Selects a palette; the caller refreshes windows after a live change.

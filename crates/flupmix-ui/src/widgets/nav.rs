@@ -6,8 +6,8 @@ use gpui::{div, prelude::*, px, rgb, rgba, Div, ElementId, SharedString, Statefu
 /// Keyboard hint chip, e.g. `Ctrl 1`.
 pub(crate) fn kbd(text: impl Into<SharedString>) -> Div {
     div()
-        .px_1p5()
-        .rounded(px(4.))
+        .px(px(theme::SPACE_1))
+        .rounded(px(theme::RADIUS))
         .border_1()
         .border_color(rgb(theme::colors().border))
         .bg(rgb(theme::colors().muted))
@@ -17,7 +17,7 @@ pub(crate) fn kbd(text: impl Into<SharedString>) -> Div {
         .child(text.into())
 }
 
-/// Segmented tab: label plus keyboard hint. The active tab is a raised, bordered chip.
+/// Segmented tab: label plus keyboard hint. The active tab is a filled accent-soft segment.
 pub(crate) fn seg_tab(
     id: impl Into<ElementId>,
     label: impl Into<SharedString>,
@@ -29,24 +29,29 @@ pub(crate) fn seg_tab(
         .id(id)
         .flex()
         .items_center()
-        .gap_2()
-        .h(px(32.))
-        .px_3()
-        .rounded(px(6.))
+        .gap(px(theme::SPACE_2))
+        .h_full()
+        .px(px(theme::SPACE_2))
+        .rounded(px(theme::RADIUS))
         .bg(if active {
-            rgb(colors.secondary)
+            theme::soft(colors.primary)
         } else {
             rgba(0)
         })
         .text_sm()
         .font_weight(gpui::FontWeight::MEDIUM)
         .text_color(rgb(if active {
-            colors.foreground
+            colors.primary
         } else {
             colors.muted_foreground
         }))
         .cursor_pointer()
-        .hover(move |s| s.text_color(rgb(colors.foreground)))
+        .when(!active, |tab| {
+            tab.hover(|s| {
+                s.bg(rgb(theme::hover()))
+                    .text_color(rgb(theme::colors().foreground))
+            })
+        })
         .child(label.into())
         .child(kbd(hint))
 }
