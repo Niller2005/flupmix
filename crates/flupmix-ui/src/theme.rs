@@ -7,7 +7,7 @@ use std::{
 };
 
 use flupmix_core::settings::Palette;
-use gpui::{rgba, App, Rgba};
+use gpui::{rgb, App, Rgba};
 
 #[allow(dead_code)]
 mod flup;
@@ -49,7 +49,12 @@ pub(crate) fn hover() -> u32 {
 
 /// Soft status/selection fill: the token colour mixed over the surface, 10% dark and 5% light.
 pub(crate) fn soft(color: u32) -> Rgba {
-    rgba((color << 8) | if is_dark() { 0x1a } else { 0x0d })
+    let base = colors().card;
+    let percent: u32 = if is_dark() { 10 } else { 5 };
+    let channel = |shift: u32| -> u32 {
+        ((((color >> shift) & 255) * percent + ((base >> shift) & 255) * (100 - percent) + 50) / 100) << shift
+    };
+    rgb(channel(16) | channel(8) | channel(0))
 }
 
 /// Selects a palette; the caller refreshes windows after a live change.
