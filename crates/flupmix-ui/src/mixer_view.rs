@@ -26,7 +26,7 @@ fn control_stack_height(bus_count: usize) -> gpui::Pixels {
 
 fn bus_section_width(bus_count: usize, window_width: gpui::Pixels) -> gpui::Pixels {
     // Include the section's left gutter/border and every inter-card gap.
-    let natural = 17. + (bus_count + 1) as f32 * 150. + bus_count as f32 * 16.;
+    let natural = 17. + (bus_count + 1) as f32 * 150. + bus_count as f32 * 8.;
     let available = (f32::from(window_width) - 32. - 16. - 164.).max(150.);
     px(natural.min(available))
 }
@@ -1046,7 +1046,7 @@ impl Render for MixerView {
                                     .min_w_0()
                                     .overflow_x_scroll()
                                     .flex()
-                                    .gap_4()
+                                    .gap_2()
                                     .children(strips),
                             )
                             .child(
@@ -1057,7 +1057,7 @@ impl Render for MixerView {
                                     .w(bus_section_width)
                                     .overflow_x_scroll()
                                     .flex()
-                                    .gap_4()
+                                    .gap_2()
                                     .pl_4()
                                     .border_l_1()
                                     .border_color(rgb(theme::colors().border))
@@ -1076,7 +1076,7 @@ mod tests {
 
     #[test]
     fn buses_use_their_natural_width_when_there_is_room() {
-        assert_eq!(bus_section_width(4, px(2552.)), px(831.));
+        assert_eq!(bus_section_width(4, px(2552.)), px(799.));
     }
 
     #[test]
