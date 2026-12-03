@@ -7,6 +7,8 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.5.9] - 2026-12-03
+
 ### Changed
 - Brand alignment pass: anchor glyph logos, shared spacing scale, single radius and mode-aware hover and soft fills across controls, navigation, dialogs, presets and settings.
 - Mixer and patchbay layout uses 8px card gaps; grouped counters and steppers are 32px controls, toggles render as switches and keyboard hints are 11px.
@@ -113,7 +115,8 @@ First release.
 - TOML persistence in `~/.config/flupmix/config.toml`, system tray (StatusNotifierItem) with keep-running on window close.
 - Desktop entry, icon and `install.sh` for per-user installation.
 
-[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.8...HEAD
+[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.9...HEAD
+[0.5.9]: https://github.com/Niller2005/flupmix/compare/v0.5.8...v0.5.9
 [0.5.8]: https://github.com/Niller2005/flupmix/compare/v0.5.7...v0.5.8
 [0.5.7]: https://github.com/Niller2005/flupmix/compare/v0.5.6...v0.5.7
 [0.5.6]: https://github.com/Niller2005/flupmix/compare/v0.5.5...v0.5.6
