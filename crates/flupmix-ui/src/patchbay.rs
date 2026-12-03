@@ -695,14 +695,14 @@ impl PatchbayView {
             .border_color(rgb(if node.ours {
                 theme::colors().primary
             } else {
-                theme::colors().input
+                theme::colors().border
             }))
             .bg(rgb(theme::colors().card))
             .overflow_hidden()
             .child(
                 div()
                     .h(px(HEADER_HEIGHT))
-                    .px_3()
+                    .px_4()
                     .py_2()
                     .cursor_move()
                     .border_b_1()
@@ -799,17 +799,17 @@ impl Render for PatchbayView {
 
         div().size_full().min_h_0().flex().flex_col().font_family(theme::FONT_SANS)
             .text_color(rgb(theme::colors().foreground)).bg(rgb(theme::colors().background))
-            .child(div().flex().items_center().gap_3().p_3().border_b_1().border_color(rgb(theme::colors().border))
+            .child(div().flex().items_center().gap_4().p_4().border_b_1().border_color(rgb(theme::colors().border))
                 .child(div().id("patchbay-search").track_focus(&self.search_focus)
                     .w_64().h_8().px_2().flex().items_center().overflow_hidden().rounded(px(theme::RADIUS)).border_1()
-                    .border_color(rgb(if focused { theme::colors().primary } else { theme::colors().input }))
+                    .border_color(rgb(if focused { theme::colors().primary } else { theme::colors().border }))
                     .bg(rgb(theme::colors().background)).text_sm().text_color(rgb(if focused || !self.query.is_empty() { theme::colors().foreground } else { theme::colors().muted_foreground }))
                     .child(search).on_mouse_down(MouseButton::Left, cx.listener(|this, _, window, cx| {
                         window.focus(&this.search_focus, cx);
                         cx.notify();
                     })).on_key_down(cx.listener(Self::search_key)))
-                .child(div().id("patchbay-scope").px_3().py_1().rounded(px(theme::RADIUS)).border_1().cursor_pointer()
-                    .border_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().input }))
+                .child(div().id("patchbay-scope").h_8().flex().items_center().px_4().rounded(px(theme::RADIUS)).border_1().cursor_pointer().when(self.scoped, |el| el.bg(theme::soft(theme::colors().primary)))
+                    .border_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().border }))
                     .text_sm().text_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().muted_foreground }))
                     .child(if self.scoped { "Only flupmix + connected" } else { "All nodes" })
                     .on_click(cx.listener(|this, _, _, cx| {
@@ -820,8 +820,8 @@ impl Render for PatchbayView {
                         this.rebuild_geometry();
                         cx.notify();
                     })))
-                .child(div().id("patchbay-layout").px_3().py_1().rounded(px(theme::RADIUS)).border_1().border_color(rgb(theme::colors().input))
-                    .text_sm().cursor_pointer().hover(|el| el.bg(rgb(theme::colors().secondary))).child("Auto layout")
+                .child(div().id("patchbay-layout").h_8().flex().items_center().px_4().rounded(px(theme::RADIUS)).border_1().border_color(rgb(theme::colors().border))
+                    .text_sm().cursor_pointer().hover(|el| el.bg(rgb(theme::hover()))).child("Auto layout")
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.positions.clear();
                         this.pan = Position::default();
@@ -887,7 +887,7 @@ impl Render for PatchbayView {
                     }
                     cx.stop_propagation();
                 })))
-            .child(div().h_7().px_3().flex().items_center().text_xs().text_color(rgb(theme::colors().muted_foreground))
+            .child(div().h_8().px_4().flex().items_center().text_xs().text_color(rgb(theme::colors().muted_foreground))
                 .child("Drag ports to connect · select a cable and Delete to disconnect · drag background or scroll to pan"))
     }
 }

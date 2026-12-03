@@ -247,7 +247,7 @@ impl Render for Fader {
                             .w(px(10.))
                             .h_full()
                             .border_1()
-                            .border_color(rgb(theme::colors().input))
+                            .border_color(rgb(theme::colors().border))
                             .bg(rgb(theme::colors().background))
                             .children(if led {
                                 led_segments(self.levels[i], self.holds[i])

@@ -101,7 +101,7 @@ impl Render for SendSlider {
                     .min_w_0()
                     .h(px(10.))
                     .border_1()
-                    .border_color(rgb(theme::colors().input))
+                    .border_color(rgb(theme::colors().border))
                     .rounded_sm()
                     .bg(rgb(theme::colors().background))
                     .cursor_pointer()

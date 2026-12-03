@@ -26,7 +26,7 @@ fn control_stack_height(bus_count: usize) -> gpui::Pixels {
 
 fn bus_section_width(bus_count: usize, window_width: gpui::Pixels) -> gpui::Pixels {
     // Include the section's left gutter/border and every inter-card gap.
-    let natural = 17. + (bus_count + 1) as f32 * 150. + bus_count as f32 * 12.;
+    let natural = 17. + (bus_count + 1) as f32 * 150. + bus_count as f32 * 16.;
     let available = (f32::from(window_width) - 32. - 16. - 164.).max(150.);
     px(natural.min(available))
 }
@@ -228,7 +228,7 @@ impl MixerView {
                 .items_center()
                 .gap_2()
                 .h(px(40.))
-                .pl_3()
+                .pl_4()
                 .pr_1()
                 .rounded(px(theme::RADIUS))
                 .border_1()
@@ -245,10 +245,10 @@ impl MixerView {
         div()
             .flex()
             .items_center()
-            .gap_3()
-            .h(px(60.))
+            .gap_4()
+            .h(px(56.))
             .flex_none()
-            .px_5()
+            .px_4()
             .child(
                 group("INPUTS")
                     .child(button("remove-input", "−", false).on_click(cx.listener(
@@ -361,7 +361,7 @@ impl MixerView {
             .flex()
             .flex_col()
             .gap_2()
-            .p_3()
+            .p_4()
             .rounded(px(theme::RADIUS))
             .border_1()
             .border_color(rgb(theme::colors().border))
@@ -579,13 +579,13 @@ impl MixerView {
             .flex()
             .flex_col()
             .gap_2()
-            .p_3()
+            .p_4()
             .rounded(px(theme::RADIUS))
             .border_1()
             .border_color(rgb(if hardware {
                 theme::colors().primary
             } else {
-                theme::colors().input
+                theme::colors().border
             }))
             .bg(rgb(if hardware {
                 theme::colors().popover
@@ -698,7 +698,7 @@ impl MixerView {
         div()
             .flex()
             .flex_col()
-            .gap_3()
+            .gap_4()
             .child(format!("APP ROUTING / {}", strip.name))
             .child(
                 tone_button(
@@ -847,7 +847,7 @@ impl MixerView {
                 Menu::AddStrip => div()
                     .flex()
                     .flex_col()
-                    .gap_3()
+                    .gap_4()
                     .child("ADD INPUT")
                     .child(
                         button("new-virtual", "Virtual · application audio", false).on_click(
@@ -961,7 +961,7 @@ impl MixerView {
                     }))
                     .max_h(px(600.))
                     .overflow_y_scroll()
-                    .p_5()
+                    .p_6()
                     .rounded(px(theme::RADIUS))
                     .border_1()
                     .border_color(rgb(theme::colors().border))
@@ -970,7 +970,7 @@ impl MixerView {
                         this.menu = None;
                         cx.notify();
                     }))
-                    .child(div().flex().justify_end().mb_3().child(
+                    .child(div().flex().justify_end().mb_4().child(
                         button("close-popup", "Close · Esc", false).on_click(cx.listener(
                             |this, _, _, cx| {
                                 this.menu = None;
@@ -989,7 +989,7 @@ impl Render for MixerView {
         let state = &self.model.read(cx).state;
         let strip_ids: Vec<_> = state.strips.iter().map(|s| s.id).collect();
         let bus_ids: Vec<_> = state.buses.iter().map(|b| b.id).collect();
-        let minimum_height = px(576.) + control_stack_height(state.buses.len());
+        let minimum_height = px(584.) + control_stack_height(state.buses.len());
         let bus_section_width = bus_section_width(state.buses.len(), window.viewport_size().width);
         self.names.retain(|key, _| match key {
             Target::Strip(id) => strip_ids.contains(id),
@@ -1046,7 +1046,7 @@ impl Render for MixerView {
                                     .min_w_0()
                                     .overflow_x_scroll()
                                     .flex()
-                                    .gap_3()
+                                    .gap_4()
                                     .children(strips),
                             )
                             .child(
@@ -1057,10 +1057,10 @@ impl Render for MixerView {
                                     .w(bus_section_width)
                                     .overflow_x_scroll()
                                     .flex()
-                                    .gap_3()
+                                    .gap_4()
                                     .pl_4()
                                     .border_l_1()
-                                    .border_color(rgb(theme::colors().input))
+                                    .border_color(rgb(theme::colors().border))
                                     .child(hw)
                                     .children(buses),
                             ),
@@ -1076,7 +1076,7 @@ mod tests {
 
     #[test]
     fn buses_use_their_natural_width_when_there_is_room() {
-        assert_eq!(bus_section_width(4, px(2552.)), px(815.));
+        assert_eq!(bus_section_width(4, px(2552.)), px(831.));
     }
 
     #[test]
