@@ -6,7 +6,7 @@ use gpui::{
     MouseMoveEvent, MouseUpEvent, Pixels, Render, Window,
 };
 
-use crate::{app::MixerModel, theme, widgets::drag_gain};
+use crate::{app::MixerModel, theme, widgets::{drag_gain, wheel_delta}};
 
 fn gain_at_x(x: Pixels, bounds: Bounds<Pixels>) -> f32 {
     let position = f32::from(x - bounds.origin.x) / f32::from(bounds.size.width).max(1.);
@@ -92,7 +92,6 @@ impl Render for SendSlider {
             .items_center()
             .gap_1()
             .w_full()
-            .opacity(if enabled { 1. } else { 0.45 })
             .child(
                 div()
                     .id("send-level")
@@ -102,7 +101,7 @@ impl Render for SendSlider {
                     .h(px(10.))
                     .border_1()
                     .border_color(rgb(theme::colors().border))
-                    .rounded_sm()
+                    .rounded(px(2.))
                     .bg(rgb(theme::colors().background))
                     .cursor_pointer()
                     .child(
@@ -137,7 +136,7 @@ impl Render for SendSlider {
                             .top_0()
                             .h_full()
                             .w(relative(position))
-                            .bg(rgb(theme::colors().primary)),
+                            .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().border })),
                     )
                     .child(
                         div()
@@ -147,8 +146,8 @@ impl Render for SendSlider {
                             .top(px(-3.))
                             .w(px(6.))
                             .h(px(14.))
-                            .rounded_sm()
-                            .bg(rgb(theme::colors().primary)),
+                            .rounded(px(2.))
+                            .bg(rgb(if self.dragging { theme::colors().primary } else if enabled { theme::colors().foreground } else { theme::colors().muted_foreground })),
                     )
                     .on_mouse_down(
                         MouseButton::Left,
@@ -163,7 +162,7 @@ impl Render for SendSlider {
                         }),
                     )
                     .on_scroll(cx.listener(|this, event: &gpui::ScrollEvent, _, cx| {
-                        let delta = f32::from(event.delta.pixel_delta(px(20.)).y);
+                        let delta = wheel_delta(event.delta.pixel_delta(px(20.)), event.modifiers.shift);
                         if delta != 0. {
                             let settings = this.preferences(cx);
                             let step = if event.modifiers.shift {
