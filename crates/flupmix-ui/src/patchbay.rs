@@ -707,7 +707,7 @@ impl PatchbayView {
                     .cursor_move()
                     .border_b_1()
                     .border_color(rgb(theme::colors().border))
-                    .bg(rgb(theme::colors().secondary))
+                    .bg(rgb(theme::hover()))
                     .child(
                         div()
                             .text_sm()

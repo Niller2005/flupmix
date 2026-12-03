@@ -12,7 +12,7 @@ pub(crate) fn kbd(text: impl Into<SharedString>) -> Div {
         .border_color(rgb(theme::colors().border))
         .bg(rgb(theme::colors().muted))
         .font_family(theme::FONT_MONO)
-        .text_size(px(10.))
+        .text_size(px(11.))
         .text_color(rgb(theme::colors().muted_foreground))
         .child(text.into())
 }

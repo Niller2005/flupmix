@@ -251,7 +251,7 @@ impl MixerView {
             .px_4()
             .child(
                 group("INPUTS")
-                    .child(button("remove-input", "−", false).on_click(cx.listener(
+                    .child(button("remove-input", "−", false).w_8().px_0().on_click(cx.listener(
                         move |this, _, _, cx| {
                             if let Some(id) = last_strip {
                                 this.change(cx, |s| s.remove_strip(id));
@@ -267,7 +267,7 @@ impl MixerView {
                             .text_sm()
                             .child(format!("{inputs} / {MAX_STRIPS}")),
                     )
-                    .child(button("add-input", "+", false).on_click(cx.listener(
+                    .child(button("add-input", "+", false).w_8().px_0().on_click(cx.listener(
                         move |this, _, w, cx| {
                             if inputs < MAX_STRIPS {
                                 this.show(Menu::AddStrip, w, cx);
@@ -288,7 +288,7 @@ impl MixerView {
             .child(div().flex_1())
             .child(
                 group("BUSES")
-                    .child(button("remove-bus", "−", false).on_click(cx.listener(
+                    .child(button("remove-bus", "−", false).w_8().px_0().on_click(cx.listener(
                         move |this, _, _, cx| {
                             if let Some(id) = last_bus {
                                 this.change(cx, |s| s.remove_bus(id));
@@ -304,7 +304,7 @@ impl MixerView {
                             .text_sm()
                             .child(format!("{buses} / {MAX_BUSES}")),
                     )
-                    .child(button("add-bus", "+", false).on_click(cx.listener(
+                    .child(button("add-bus", "+", false).w_8().px_0().on_click(cx.listener(
                         move |this, _, _, cx| {
                             if buses < MAX_BUSES {
                                 this.change(cx, |s| {
@@ -588,7 +588,7 @@ impl MixerView {
                 theme::colors().border
             }))
             .bg(rgb(if hardware {
-                theme::colors().popover
+                theme::hover()
             } else {
                 theme::colors().card
             }))

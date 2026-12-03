@@ -1,7 +1,7 @@
 //! Content-only live settings editor; the shell owns modal dismissal.
 
 use flupmix_core::settings::{self, MeterStyle, Palette, Settings};
-use gpui::{div, prelude::*, rgb, Context, Div, Entity, Render, Window};
+use gpui::{div, prelude::*, px, rgb, Context, Div, Entity, Render, Window};
 
 use crate::{settings_model::SettingsModel, theme, widgets::button::button};
 
@@ -138,12 +138,17 @@ impl SettingsDialog {
         let mut values = self.settings.read(cx).values;
         let enabled = *toggle.field(&mut values);
         row(label).child(
-            button(
-                ("settings-toggle", toggle as usize),
-                if enabled { "[x] On" } else { "[ ] Off" },
-                enabled,
-            )
-            .on_click(cx.listener(move |this, _, _, cx| this.toggle(toggle, cx))),
+            div()
+                .id(("settings-toggle", toggle as usize))
+                .relative().w(px(36.)).h(px(20.))
+                .rounded(px(theme::RADIUS)).border_1()
+                .border_color(rgb(if enabled { theme::colors().primary } else { theme::colors().border }))
+                .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().background }))
+                .cursor_pointer()
+                .child(div().absolute().left(px(if enabled { 19. } else { 3. })).top(px(3.))
+                    .size(px(12.)).rounded(px(theme::RADIUS))
+                    .bg(rgb(if enabled { theme::colors().primary_foreground } else { theme::colors().muted_foreground })))
+                .on_click(cx.listener(move |this, _, _, cx| this.toggle(toggle, cx))),
         )
     }
 
@@ -166,7 +171,7 @@ impl SettingsDialog {
                 .items_center()
                 .gap_2()
                 .child(
-                    button(("settings-decrease", number as usize), "−", false)
+                    button(("settings-decrease", number as usize), "−", false).w_8().px_0()
                         .on_click(cx.listener(move |this, _, _, cx| this.step(number, -1.0, cx))),
                 )
                 .child(
@@ -178,7 +183,7 @@ impl SettingsDialog {
                         .child(number.display(value)),
                 )
                 .child(
-                    button(("settings-increase", number as usize), "+", false)
+                    button(("settings-increase", number as usize), "+", false).w_8().px_0()
                         .on_click(cx.listener(move |this, _, _, cx| this.step(number, 1.0, cx))),
                 ),
         )
