@@ -7,6 +7,15 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+- Brand alignment pass: anchor glyph logos, shared spacing scale, single radius and mode-aware hover and soft fills across controls, navigation, dialogs, presets and settings.
+- Mixer and patchbay layout uses 8px card gaps; grouped counters and steppers are 32px controls, toggles render as switches and keyboard hints are 11px.
+- Faders use a 32x14 crossbar, filled rail and left-hand dB ticks with a silence readout; meter cells are aligned 6x6 with independent peak markers and show the actual normalized peak (accent below 75%, warning to 90%, negative above).
+- Muted and inactive sends are distinguished without opacity.
+
+### Fixed
+- X11 Shift-wheel horizontal deltas are corrected for fader fine adjustment.
+
 ## [0.5.8] - 2026-12-01
 
 ### Fixed
