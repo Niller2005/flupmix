@@ -802,14 +802,14 @@ impl Render for PatchbayView {
             .child(div().flex().items_center().gap_4().p_4().border_b_1().border_color(rgb(theme::colors().border))
                 .child(div().id("patchbay-search").track_focus(&self.search_focus)
                     .w_64().h_8().px_2().flex().items_center().overflow_hidden().rounded(px(theme::RADIUS)).border_1()
-                    .border_color(rgb(if focused { theme::colors().primary } else { theme::colors().border }))
+                    .border_color(rgb(if focused { theme::colors().primary } else { theme::colors().input }))
                     .bg(rgb(theme::colors().background)).text_sm().text_color(rgb(if focused || !self.query.is_empty() { theme::colors().foreground } else { theme::colors().muted_foreground }))
                     .child(search).on_mouse_down(MouseButton::Left, cx.listener(|this, _, window, cx| {
                         window.focus(&this.search_focus, cx);
                         cx.notify();
                     })).on_key_down(cx.listener(Self::search_key)))
                 .child(div().id("patchbay-scope").h_8().flex().items_center().px_4().rounded(px(theme::RADIUS)).border_1().cursor_pointer().when(self.scoped, |el| el.bg(theme::soft(theme::colors().primary)))
-                    .border_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().border }))
+                    .border_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().input }))
                     .text_sm().text_color(rgb(if self.scoped { theme::colors().primary } else { theme::colors().muted_foreground }))
                     .child(if self.scoped { "Only flupmix + connected" } else { "All nodes" })
                     .on_click(cx.listener(|this, _, _, cx| {
@@ -820,7 +820,7 @@ impl Render for PatchbayView {
                         this.rebuild_geometry();
                         cx.notify();
                     })))
-                .child(div().id("patchbay-layout").h_8().flex().items_center().px_4().rounded(px(theme::RADIUS)).border_1().border_color(rgb(theme::colors().border))
+                .child(div().id("patchbay-layout").h_8().flex().items_center().px_4().rounded(px(theme::RADIUS)).border_1().border_color(rgb(theme::colors().input))
                     .text_sm().cursor_pointer().hover(|el| el.bg(rgb(theme::hover()))).child("Auto layout")
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.positions.clear();

@@ -232,7 +232,7 @@ impl MixerView {
                 .pr_1()
                 .rounded(px(theme::RADIUS))
                 .border_1()
-                .border_color(rgb(theme::colors().border))
+                .border_color(rgb(theme::colors().input))
                 .bg(rgb(theme::colors().card))
                 .child(
                     div()

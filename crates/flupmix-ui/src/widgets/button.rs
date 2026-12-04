@@ -27,7 +27,7 @@ pub(crate) fn tone_button(
         .border_color(rgb(if active {
             color
         } else {
-            theme::colors().border
+            theme::colors().input
         }))
         .bg(if active {
             theme::soft(color)

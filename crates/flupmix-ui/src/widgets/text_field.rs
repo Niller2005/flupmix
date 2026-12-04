@@ -148,7 +148,7 @@ impl Render for TextField {
             .border_color(rgb(if self.editing {
                 theme::colors().primary
             } else {
-                theme::colors().border
+                theme::colors().input
             }))
             .bg(rgb(theme::colors().background))
             .text_color(rgb(if self.text.is_empty() && !self.editing {

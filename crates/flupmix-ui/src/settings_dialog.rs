@@ -142,7 +142,7 @@ impl SettingsDialog {
                 .id(("settings-toggle", toggle as usize))
                 .relative().w(px(36.)).h(px(20.))
                 .rounded(px(theme::RADIUS)).border_1()
-                .border_color(rgb(if enabled { theme::colors().primary } else { theme::colors().border }))
+                .border_color(rgb(if enabled { theme::colors().primary } else { theme::colors().input }))
                 .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().background }))
                 .cursor_pointer()
                 .child(div().absolute().left(px(if enabled { 19. } else { 3. })).top(px(3.))
