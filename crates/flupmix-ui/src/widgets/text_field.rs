@@ -159,7 +159,9 @@ impl Render for TextField {
             .text_sm()
             .cursor_text()
             .overflow_x_hidden()
-            .when(!self.editing, |field| field.hover(|style| style.bg(rgb(theme::hover()))))
+            .when(!self.editing, |field| {
+                field.hover(|style| style.bg(rgb(theme::hover())))
+            })
             .on_click(cx.listener(|this, _, window, cx| {
                 this.editing = true;
                 this.focus.focus(window, cx);

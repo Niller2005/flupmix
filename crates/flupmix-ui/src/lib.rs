@@ -12,10 +12,12 @@ struct BrandAssets;
 impl gpui::AssetSource for BrandAssets {
     fn load(&self, path: &str) -> gpui::Result<Option<std::borrow::Cow<'static, [u8]>>> {
         let bytes: &'static [u8] = match path {
-            "flup-mix.lockup.dark.svg" =>
-                include_bytes!("../../../assets/brand/flup-mix.lockup.dark.svg"),
-            "flup-mix.lockup.light.svg" =>
-                include_bytes!("../../../assets/brand/flup-mix.lockup.light.svg"),
+            "flup-mix.lockup.dark.svg" => {
+                include_bytes!("../../../assets/brand/flup-mix.lockup.dark.svg")
+            }
+            "flup-mix.lockup.light.svg" => {
+                include_bytes!("../../../assets/brand/flup-mix.lockup.light.svg")
+            }
             _ => return Ok(None),
         };
         Ok(Some(std::borrow::Cow::Borrowed(bytes)))

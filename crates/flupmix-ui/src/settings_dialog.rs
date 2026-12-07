@@ -140,15 +140,41 @@ impl SettingsDialog {
         row(label).child(
             div()
                 .id(("settings-toggle", toggle as usize))
-                .w_8().h_6().flex().items_center()
+                .w_8()
+                .h_6()
+                .flex()
+                .items_center()
                 .cursor_pointer()
                 .child(
-                    div().relative().w_full().h(px(18.)).rounded_full().border_1()
-                        .border_color(rgb(if enabled { theme::colors().primary } else { theme::colors().input }))
-                        .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().input }))
-                        .child(div().absolute().left(px(if enabled { 14. } else { 0. })).top_0()
-                            .size(px(16.)).rounded_full()
-                            .bg(rgb(if enabled { theme::colors().primary_foreground } else { theme::switch_thumb() }))),
+                    div()
+                        .relative()
+                        .w_full()
+                        .h(px(18.))
+                        .rounded_full()
+                        .border_1()
+                        .border_color(rgb(if enabled {
+                            theme::colors().primary
+                        } else {
+                            theme::colors().input
+                        }))
+                        .bg(rgb(if enabled {
+                            theme::colors().primary
+                        } else {
+                            theme::colors().input
+                        }))
+                        .child(
+                            div()
+                                .absolute()
+                                .left(px(if enabled { 14. } else { 0. }))
+                                .top_0()
+                                .size(px(16.))
+                                .rounded_full()
+                                .bg(rgb(if enabled {
+                                    theme::colors().primary_foreground
+                                } else {
+                                    theme::switch_thumb()
+                                })),
+                        ),
                 )
                 .on_click(cx.listener(move |this, _, _, cx| this.toggle(toggle, cx))),
         )
@@ -173,7 +199,10 @@ impl SettingsDialog {
                 .items_center()
                 .gap_2()
                 .child(
-                    button(("settings-decrease", number as usize), "−", false).w_7().h_7().px_0()
+                    button(("settings-decrease", number as usize), "−", false)
+                        .w_7()
+                        .h_7()
+                        .px_0()
                         .on_click(cx.listener(move |this, _, _, cx| this.step(number, -1.0, cx))),
                 )
                 .child(
@@ -185,7 +214,10 @@ impl SettingsDialog {
                         .child(number.display(value)),
                 )
                 .child(
-                    button(("settings-increase", number as usize), "+", false).w_7().h_7().px_0()
+                    button(("settings-increase", number as usize), "+", false)
+                        .w_7()
+                        .h_7()
+                        .px_0()
                         .on_click(cx.listener(move |this, _, _, cx| this.step(number, 1.0, cx))),
                 ),
         )
@@ -199,7 +231,9 @@ impl SettingsDialog {
                 format!("{hz} Hz"),
                 rate == hz,
             )
-            .w(px(60.)).h_7().px_0()
+            .w(px(60.))
+            .h_7()
+            .px_0()
             .on_click(cx.listener(move |this, _, _, cx| {
                 this.settings.update(cx, |settings, cx| {
                     settings.change(cx, |values| values.meter_hz = hz);
@@ -216,7 +250,9 @@ impl SettingsDialog {
                 option.label(),
                 style == option,
             )
-            .w(px(60.)).h_7().px_0()
+            .w(px(60.))
+            .h_7()
+            .px_0()
             .on_click(cx.listener(move |this, _, _, cx| {
                 this.settings.update(cx, |settings, cx| {
                     settings.change(cx, |values| values.meter_style = option);

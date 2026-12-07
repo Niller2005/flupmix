@@ -24,11 +24,7 @@ pub(crate) fn tone_button(
         .px(px(theme::SPACE_3))
         .rounded(px(theme::RADIUS))
         .border_1()
-        .border_color(rgb(if active {
-            color
-        } else {
-            theme::colors().input
-        }))
+        .border_color(rgb(if active { color } else { theme::colors().input }))
         .bg(if active {
             theme::soft(color)
         } else {
@@ -42,12 +38,6 @@ pub(crate) fn tone_button(
         .text_xs()
         .font_family(theme::FONT_SANS)
         .cursor_pointer()
-        .hover(move |s| {
-            if active {
-                s
-            } else {
-                s.bg(rgb(theme::hover()))
-            }
-        })
+        .hover(move |s| if active { s } else { s.bg(rgb(theme::hover())) })
         .child(label.into())
 }

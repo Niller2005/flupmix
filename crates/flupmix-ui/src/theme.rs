@@ -47,7 +47,11 @@ pub(crate) fn overlay() -> Rgba {
 /// Slider and off-switch thumb: light ink in dark mode, white in light mode.
 pub(crate) fn switch_thumb() -> u32 {
     let colors = colors();
-    if is_dark() { colors.foreground } else { colors.background }
+    if is_dark() {
+        colors.foreground
+    } else {
+        colors.background
+    }
 }
 
 /// Hover paints the next surface step: `popover` in dark, `secondary` in light.
@@ -65,7 +69,9 @@ pub(crate) fn soft(color: u32) -> Rgba {
     let base = colors().card;
     let percent: u32 = if is_dark() { 10 } else { 5 };
     let channel = |shift: u32| -> u32 {
-        ((((color >> shift) & 255) * percent + ((base >> shift) & 255) * (100 - percent) + 50) / 100) << shift
+        ((((color >> shift) & 255) * percent + ((base >> shift) & 255) * (100 - percent) + 50)
+            / 100)
+            << shift
     };
     rgb(channel(16) | channel(8) | channel(0))
 }

@@ -6,21 +6,62 @@ pub(crate) mod text_field;
 
 /// Shared Slider thumb and outward state ring; callers position its centre on the track.
 pub(crate) fn slider_thumb(
-    size: f32, muted: bool, muted_label: Option<&'static str>, dragging: bool, group: &'static str,
+    size: f32,
+    muted: bool,
+    muted_label: Option<&'static str>,
+    dragging: bool,
+    group: &'static str,
 ) -> gpui::Div {
     use gpui::{div, prelude::*, px, rgb};
     let colors = crate::theme::colors();
-    div().relative().size(px(size + 8.))
-        .child(div().absolute().inset_0().rounded_full().border_2()
-            .border_color(if dragging { rgb(colors.ring) } else { gpui::rgba(0) })
-            .group_hover(group, |style| style.border_color(rgb(colors.ring))))
-        .child(div().absolute().left(px(4.)).top(px(4.)).size(px(size))
-            .rounded_full().border_1()
-            .border_color(rgb(if dragging { colors.primary } else if muted { colors.muted_foreground } else { colors.ring }))
-            .bg(rgb(if muted { colors.muted_foreground } else { crate::theme::switch_thumb() }))
-            .when_some(muted_label.filter(|_| muted), |thumb, label| thumb.flex().items_center().justify_center()
-                .font_family(crate::theme::FONT_SANS).text_size(px(12.))
-                .line_height(px(16.)).text_color(rgb(colors.background)).child(label)))
+    div()
+        .relative()
+        .size(px(size + 8.))
+        .child(
+            div()
+                .absolute()
+                .inset_0()
+                .rounded_full()
+                .border_2()
+                .border_color(if dragging {
+                    rgb(colors.ring)
+                } else {
+                    gpui::rgba(0)
+                })
+                .group_hover(group, |style| style.border_color(rgb(colors.ring))),
+        )
+        .child(
+            div()
+                .absolute()
+                .left(px(4.))
+                .top(px(4.))
+                .size(px(size))
+                .rounded_full()
+                .border_1()
+                .border_color(rgb(if dragging {
+                    colors.primary
+                } else if muted {
+                    colors.muted_foreground
+                } else {
+                    colors.ring
+                }))
+                .bg(rgb(if muted {
+                    colors.muted_foreground
+                } else {
+                    crate::theme::switch_thumb()
+                }))
+                .when_some(muted_label.filter(|_| muted), |thumb, label| {
+                    thumb
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .font_family(crate::theme::FONT_SANS)
+                        .text_size(px(12.))
+                        .line_height(px(16.))
+                        .text_color(rgb(colors.background))
+                        .child(label)
+                }),
+        )
 }
 
 pub(crate) fn drag_gain(gain: f32, snap_to_zero: bool) -> f32 {

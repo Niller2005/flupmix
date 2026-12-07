@@ -6,7 +6,11 @@ use gpui::{
     MouseMoveEvent, MouseUpEvent, Pixels, Render, Window,
 };
 
-use crate::{app::MixerModel, theme, widgets::{drag_gain, slider_thumb, wheel_delta}};
+use crate::{
+    app::MixerModel,
+    theme,
+    widgets::{drag_gain, slider_thumb, wheel_delta},
+};
 
 fn gain_at_x(x: Pixels, bounds: Bounds<Pixels>) -> f32 {
     let position = f32::from(x - bounds.origin.x) / f32::from(bounds.size.width).max(1.);
@@ -134,11 +138,23 @@ impl Render for SendSlider {
                             .absolute()
                             .left_0()
                             .top(px(8.))
-                            .h(px(4.)).w_full().rounded_full()
+                            .h(px(4.))
+                            .w_full()
+                            .rounded_full()
                             .bg(rgb(theme::colors().muted))
-                            .child(div().absolute().left_0().h_full()
-                                .w(relative(position)).rounded_full()
-                                .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().muted_foreground }))),
+                            .child(
+                                div()
+                                    .absolute()
+                                    .left_0()
+                                    .h_full()
+                                    .w(relative(position))
+                                    .rounded_full()
+                                    .bg(rgb(if enabled {
+                                        theme::colors().primary
+                                    } else {
+                                        theme::colors().muted_foreground
+                                    })),
+                            ),
                     )
                     .child(
                         div()
@@ -146,7 +162,13 @@ impl Render for SendSlider {
                             .left(relative(position))
                             .ml(px(-10.))
                             .top_0()
-                            .child(slider_thumb(12., !enabled, None, self.dragging, "send-slider")),
+                            .child(slider_thumb(
+                                12.,
+                                !enabled,
+                                None,
+                                self.dragging,
+                                "send-slider",
+                            )),
                     )
                     .on_mouse_down(
                         MouseButton::Left,
@@ -162,7 +184,8 @@ impl Render for SendSlider {
                         }),
                     )
                     .on_scroll(cx.listener(|this, event: &gpui::ScrollEvent, _, cx| {
-                        let delta = wheel_delta(event.delta.pixel_delta(px(20.)), event.modifiers.shift);
+                        let delta =
+                            wheel_delta(event.delta.pixel_delta(px(20.)), event.modifiers.shift);
                         if delta != 0. {
                             let settings = this.preferences(cx);
                             let step = if event.modifiers.shift {
@@ -180,7 +203,9 @@ impl Render for SendSlider {
                     .w(px(42.))
                     .flex_none()
                     .font_family(theme::FONT_MONO)
-                    .text_size(px(12.)).line_height(px(16.)).text_right()
+                    .text_size(px(12.))
+                    .line_height(px(16.))
+                    .text_right()
                     .text_color(rgb(theme::colors().foreground))
                     .child(format!("{gain:+.1}")),
             )
@@ -200,7 +225,10 @@ mod tests {
         let unity = bounds.origin.x + bounds.size.width * db::pos_from_db(0.);
         assert!(gain_at_x(unity, bounds).abs() < 0.001);
         assert_eq!(gain_at_x(bounds.origin.x, bounds), db::MIN_DB);
-        assert_eq!(gain_at_x(bounds.origin.x + bounds.size.width, bounds), db::MAX_DB);
+        assert_eq!(
+            gain_at_x(bounds.origin.x + bounds.size.width, bounds),
+            db::MAX_DB
+        );
     }
 
     #[test]

@@ -264,11 +264,7 @@ impl Render for RootView {
                             .child(
                                 // Keep the former 24px-type wordmark's 102×32 header slot.
                                 // img preserves the SVG's ink and teal; svg() uses a tint mask.
-                                img(lockup)
-                                    .w(px(102.))
-                                    .h(px(32.))
-                                    .flex_none()
-                                    .mr_4(),
+                                img(lockup).w(px(102.)).h(px(32.)).flex_none().mr_4(),
                             )
                             .child(
                                 div()

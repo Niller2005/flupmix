@@ -152,79 +152,183 @@ impl Render for Fader {
         let state = &self.model.read(cx).state;
         let (gain, muted) = match self.target {
             Target::Strip(id) => state.strip(id).map(|s| (s.gain_db, s.mute)),
-            Target::Bus(id) => state.buses.iter().find(|b| b.id == id).map(|b| (b.gain_db, b.mute)),
+            Target::Bus(id) => state
+                .buses
+                .iter()
+                .find(|b| b.id == id)
+                .map(|b| (b.gain_db, b.mute)),
             Target::Hardware => Some((state.hw.gain_db, state.hw.mute)),
-        }.unwrap_or((self.gain, false));
+        }
+        .unwrap_or((self.gain, false));
         self.gain = gain;
         let bounds = self.bounds.clone();
         let weak_move = cx.weak_entity();
         let weak_up = cx.weak_entity();
         let thumb_y = (1. - db::pos_from_db(gain)) * METER_HEIGHT;
-        let clip = self.holds.iter().any(|p| *p > self.settings.read(cx).values.clip_db);
+        let clip = self
+            .holds
+            .iter()
+            .any(|p| *p > self.settings.read(cx).values.clip_db);
         let led = self.settings.read(cx).values.meter_style == MeterStyle::Led;
         let colors = theme::colors();
         div()
-            .flex_1().min_h(px(440.)).flex().flex_col().items_center().justify_start()
+            .flex_1()
+            .min_h(px(440.))
+            .flex()
+            .flex_col()
+            .items_center()
+            .justify_start()
             .gap(px(theme::SPACE_2))
-            .child(div().h(px(16.)).font_family(theme::FONT_SANS).text_size(px(12.))
-                .line_height(px(16.))
-                .text_color(rgb(if clip { colors.destructive } else { colors.muted_foreground }))
-                .child(if clip { "■ Clip" } else { "■ Peak" }))
             .child(
-                div().relative().w(px(128.)).h(px(416.)).flex_none()
+                div()
+                    .h(px(16.))
+                    .font_family(theme::FONT_SANS)
+                    .text_size(px(12.))
+                    .line_height(px(16.))
+                    .text_color(rgb(if clip {
+                        colors.destructive
+                    } else {
+                        colors.muted_foreground
+                    }))
+                    .child(if clip { "■ Clip" } else { "■ Peak" }),
+            )
+            .child(
+                div()
+                    .relative()
+                    .w(px(128.))
+                    .h(px(416.))
+                    .flex_none()
                     .child(
-                        div().id("fader").group("gain-fader").relative().w(px(56.)).h(px(METER_HEIGHT))
-                            .top(px(18.)).cursor_pointer()
-                            .child(canvas(
-                                move |b, _, _| bounds.set(b),
-                                move |_, _, window, _| {
-                                    window.on_mouse_event(move |event: &MouseMoveEvent, phase, _, cx| {
-                                        if phase.bubble() {
-                                            let _ = weak_move.update(cx, |this, cx| {
-                                                if this.dragging && event.dragging() { this.at(event.position.y, cx); }
-                                            });
-                                        }
-                                    });
-                                    window.on_mouse_event(move |_: &MouseUpEvent, phase, _, cx| {
-                                        if phase.bubble() {
-                                            let _ = weak_up.update(cx, |this, cx| {
-                                                this.dragging = false;
-                                                cx.notify();
-                                            });
-                                        }
-                                    });
-                                },
-                            ).absolute().inset_0())
-                            .child(div().absolute().left(px(38.)).w(px(4.)).h_full()
-                                .rounded_full().bg(rgb(colors.muted))
-                                .child(div().absolute().bottom_0().w_full()
-                                    .h(relative(db::pos_from_db(gain))).rounded_full()
-                                    .bg(rgb(if muted { colors.muted_foreground } else { colors.primary }))))
-                            .children([(12., "+12"), (6., "+6"), (0., "0"), (-6., "-6"), (-20., "-20"), (-40., "-40"), (-60., "-60")].into_iter().map(|(tick, label)| {
-                                div().absolute().left_0().w(px(22.)).h(px(16.))
-                                    .top(relative(1. - db::pos_from_db(tick))).mt(px(-8.))
-                                    .font_family(theme::FONT_MONO).text_size(px(12.))
-                                    .line_height(px(16.)).text_right()
-                                    .text_color(rgb(if tick == 0. { colors.primary } else { colors.muted_foreground }))
-                                    .child(label)
-                                    .child(div().absolute().left(px(28.)).top(px(8.)).w(px(4.)).h(px(1.))
-                                        .bg(rgb(if tick == 0. { colors.primary } else { colors.muted_foreground })))
-                            }))
-                            .child(div().absolute().left(px(26.)).top(px(thumb_y - 14.))
-                                .child(slider_thumb(20., muted, Some("M"), self.dragging, "gain-fader")))
-                            .on_mouse_down(MouseButton::Left, cx.listener(|this, ev: &gpui::MouseDownEvent, _, cx| {
-                                this.dragging = true;
-                                if ev.click_count == 2 {
-                                    this.set(this.settings.read(cx).values.reset_db, cx);
-                                    this.dragging = false;
-                                } else { this.at(ev.position.y, cx); }
-                                cx.stop_propagation();
-                            }))
+                        div()
+                            .id("fader")
+                            .group("gain-fader")
+                            .relative()
+                            .w(px(56.))
+                            .h(px(METER_HEIGHT))
+                            .top(px(18.))
+                            .cursor_pointer()
+                            .child(
+                                canvas(
+                                    move |b, _, _| bounds.set(b),
+                                    move |_, _, window, _| {
+                                        window.on_mouse_event(
+                                            move |event: &MouseMoveEvent, phase, _, cx| {
+                                                if phase.bubble() {
+                                                    let _ = weak_move.update(cx, |this, cx| {
+                                                        if this.dragging && event.dragging() {
+                                                            this.at(event.position.y, cx);
+                                                        }
+                                                    });
+                                                }
+                                            },
+                                        );
+                                        window.on_mouse_event(
+                                            move |_: &MouseUpEvent, phase, _, cx| {
+                                                if phase.bubble() {
+                                                    let _ = weak_up.update(cx, |this, cx| {
+                                                        this.dragging = false;
+                                                        cx.notify();
+                                                    });
+                                                }
+                                            },
+                                        );
+                                    },
+                                )
+                                .absolute()
+                                .inset_0(),
+                            )
+                            .child(
+                                div()
+                                    .absolute()
+                                    .left(px(38.))
+                                    .w(px(4.))
+                                    .h_full()
+                                    .rounded_full()
+                                    .bg(rgb(colors.muted))
+                                    .child(
+                                        div()
+                                            .absolute()
+                                            .bottom_0()
+                                            .w_full()
+                                            .h(relative(db::pos_from_db(gain)))
+                                            .rounded_full()
+                                            .bg(rgb(if muted {
+                                                colors.muted_foreground
+                                            } else {
+                                                colors.primary
+                                            })),
+                                    ),
+                            )
+                            .children(
+                                [
+                                    (12., "+12"),
+                                    (6., "+6"),
+                                    (0., "0"),
+                                    (-6., "-6"),
+                                    (-20., "-20"),
+                                    (-40., "-40"),
+                                    (-60., "-60"),
+                                ]
+                                .into_iter()
+                                .map(|(tick, label)| {
+                                    div()
+                                        .absolute()
+                                        .left_0()
+                                        .w(px(22.))
+                                        .h(px(16.))
+                                        .top(relative(1. - db::pos_from_db(tick)))
+                                        .mt(px(-8.))
+                                        .font_family(theme::FONT_MONO)
+                                        .text_size(px(12.))
+                                        .line_height(px(16.))
+                                        .text_right()
+                                        .text_color(rgb(if tick == 0. {
+                                            colors.primary
+                                        } else {
+                                            colors.muted_foreground
+                                        }))
+                                        .child(label)
+                                        .child(
+                                            div()
+                                                .absolute()
+                                                .left(px(28.))
+                                                .top(px(8.))
+                                                .w(px(4.))
+                                                .h(px(1.))
+                                                .bg(rgb(if tick == 0. {
+                                                    colors.primary
+                                                } else {
+                                                    colors.muted_foreground
+                                                })),
+                                        )
+                                }),
+                            )
+                            .child(div().absolute().left(px(26.)).top(px(thumb_y - 14.)).child(
+                                slider_thumb(20., muted, Some("M"), self.dragging, "gain-fader"),
+                            ))
+                            .on_mouse_down(
+                                MouseButton::Left,
+                                cx.listener(|this, ev: &gpui::MouseDownEvent, _, cx| {
+                                    this.dragging = true;
+                                    if ev.click_count == 2 {
+                                        this.set(this.settings.read(cx).values.reset_db, cx);
+                                        this.dragging = false;
+                                    } else {
+                                        this.at(ev.position.y, cx);
+                                    }
+                                    cx.stop_propagation();
+                                }),
+                            )
                             .on_scroll(cx.listener(|this, ev: &gpui::ScrollEvent, _, cx| {
-                                let delta = wheel_delta(ev.delta.pixel_delta(px(20.)), ev.modifiers.shift);
+                                let delta =
+                                    wheel_delta(ev.delta.pixel_delta(px(20.)), ev.modifiers.shift);
                                 if delta != 0. {
                                     let settings = this.settings.read(cx).values;
-                                    let step = if ev.modifiers.shift { settings.wheel_fine_step_db } else { settings.wheel_step_db };
+                                    let step = if ev.modifiers.shift {
+                                        settings.wheel_fine_step_db
+                                    } else {
+                                        settings.wheel_step_db
+                                    };
                                     this.set(this.gain + delta.signum() * step, cx);
                                 }
                                 cx.stop_propagation();
@@ -233,37 +337,94 @@ impl Render for Fader {
                     .children((0..2).map(|i| {
                         let position = meter_position(self.levels[i]);
                         let peak = meter_position(self.holds[i]);
-                        div().absolute().left(px(66. + i as f32 * 16.)).top(px(18.))
-                            .w(px(8.)).h(px(METER_HEIGHT))
-                            .rounded_full().overflow_hidden().when(!led, |track| track.bg(rgb(colors.muted)))
-                            .children(if led { led_segments(position) } else { bar_segments(position) })
-                            .when(peak > 0., |track| track.child(
-                                div().absolute().bottom(px((peak * (METER_HEIGHT - 2.)).round()))
-                                    .w_full().h(px(2.))
-                                    .bg(rgb(if peak <= position { colors.background } else { colors.foreground }))
-                            ))
+                        div()
+                            .absolute()
+                            .left(px(66. + i as f32 * 16.))
+                            .top(px(18.))
+                            .w(px(8.))
+                            .h(px(METER_HEIGHT))
+                            .rounded_full()
+                            .overflow_hidden()
+                            .when(!led, |track| track.bg(rgb(colors.muted)))
+                            .children(if led {
+                                led_segments(position)
+                            } else {
+                                bar_segments(position)
+                            })
+                            .when(peak > 0., |track| {
+                                track.child(
+                                    div()
+                                        .absolute()
+                                        .bottom(px((peak * (METER_HEIGHT - 2.)).round()))
+                                        .w_full()
+                                        .h(px(2.))
+                                        .bg(rgb(if peak <= position {
+                                            colors.background
+                                        } else {
+                                            colors.foreground
+                                        })),
+                                )
+                            })
                     }))
                     .children([(64., "L"), (80., "R")].into_iter().map(|(x, label)| {
-                        div().absolute().left(px(x)).top_0().w(px(12.)).h(px(16.))
-                            .text_size(px(12.)).line_height(px(16.)).text_center()
-                            .font_family(theme::FONT_MONO).text_color(rgb(colors.muted_foreground)).child(label)
+                        div()
+                            .absolute()
+                            .left(px(x))
+                            .top_0()
+                            .w(px(12.))
+                            .h(px(16.))
+                            .text_size(px(12.))
+                            .line_height(px(16.))
+                            .text_center()
+                            .font_family(theme::FONT_MONO)
+                            .text_color(rgb(colors.muted_foreground))
+                            .child(label)
                     }))
                     .children([0., 0.5, 0.75, 1.].into_iter().map(|position| {
-                        div().absolute().left(px(96.)).w(px(32.)).h(px(16.))
+                        div()
+                            .absolute()
+                            .left(px(96.))
+                            .w(px(32.))
+                            .h(px(16.))
                             .top(px(18. + (1. - position) * METER_HEIGHT - 8.))
-                            .text_size(px(12.)).line_height(px(16.)).text_center().font_family(theme::FONT_MONO)
+                            .text_size(px(12.))
+                            .line_height(px(16.))
+                            .text_center()
+                            .font_family(theme::FONT_MONO)
                             .text_color(rgb(colors.muted_foreground))
                             .child(format!("{:.0}%", position * 100.))
                     }))
                     // Eight glyphs at 12px (e.g. −59.7 dB) exceed 56px; keep the same centre.
-                    .child(div().absolute().left(px(-4.)).top(px(392.)).w(px(64.)).h(px(16.))
-                        .font_family(theme::FONT_MONO).text_size(px(12.))
-                        .line_height(px(16.)).text_center().whitespace_nowrap()
-                        .text_color(rgb(colors.foreground)).child(gain_label(gain)))
-                    .child(div().absolute().left(px(64.)).top(px(392.)).w(px(64.)).h(px(16.))
-                        .font_family(theme::FONT_MONO).text_size(px(12.))
-                        .line_height(px(16.)).text_center().whitespace_nowrap()
-                        .text_color(rgb(colors.foreground)).child(gain_label(self.current_level))),
+                    .child(
+                        div()
+                            .absolute()
+                            .left(px(-4.))
+                            .top(px(392.))
+                            .w(px(64.))
+                            .h(px(16.))
+                            .font_family(theme::FONT_MONO)
+                            .text_size(px(12.))
+                            .line_height(px(16.))
+                            .text_center()
+                            .whitespace_nowrap()
+                            .text_color(rgb(colors.foreground))
+                            .child(gain_label(gain)),
+                    )
+                    .child(
+                        div()
+                            .absolute()
+                            .left(px(64.))
+                            .top(px(392.))
+                            .w(px(64.))
+                            .h(px(16.))
+                            .font_family(theme::FONT_MONO)
+                            .text_size(px(12.))
+                            .line_height(px(16.))
+                            .text_center()
+                            .whitespace_nowrap()
+                            .text_color(rgb(colors.foreground))
+                            .child(gain_label(self.current_level)),
+                    ),
             )
     }
 }
@@ -287,31 +448,56 @@ fn meter_position(level_db: f32) -> f32 {
 }
 
 fn gain_label(gain: f32) -> String {
-    if gain <= db::MIN_DB { "-inf dB".into() } else { format!("{gain:.1} dB") }
+    if gain <= db::MIN_DB {
+        "-inf dB".into()
+    } else {
+        format!("{gain:.1} dB")
+    }
 }
 
 fn zone_color(position: f32) -> u32 {
     let colors = theme::colors();
-    if position > 0.9 { colors.destructive }
-    else if position >= 0.75 { colors.warning }
-    else { colors.primary }
+    if position > 0.9 {
+        colors.destructive
+    } else if position >= 0.75 {
+        colors.warning
+    } else {
+        colors.primary
+    }
 }
 
 fn bar_segments(level: f32) -> Vec<Div> {
-    [(0., 0.75), (0.75, 0.9), (0.9, 1.)].into_iter().map(|(low, high)| {
-        div().absolute().bottom(relative(low)).w_full()
-            .h(relative(level.clamp(low, high) - low))
-            .bg(rgb(zone_color((low + high) / 2.)))
-    }).collect()
+    [(0., 0.75), (0.75, 0.9), (0.9, 1.)]
+        .into_iter()
+        .map(|(low, high)| {
+            div()
+                .absolute()
+                .bottom(relative(low))
+                .w_full()
+                .h(relative(level.clamp(low, high) - low))
+                .bg(rgb(zone_color((low + high) / 2.)))
+        })
+        .collect()
 }
 
 fn led_segments(level: f32) -> Vec<Div> {
-    (0..LED_SEGMENTS).map(|k| {
-        let top = (k + 1) as f32 / LED_SEGMENTS as f32;
-        let color = if level >= top { zone_color(top) } else { theme::colors().muted };
-        div().absolute().bottom(px(k as f32 * 10.)).w_full().h(px(6.))
-            .rounded(px(2.)).bg(rgb(color))
-    }).collect()
+    (0..LED_SEGMENTS)
+        .map(|k| {
+            let top = (k + 1) as f32 / LED_SEGMENTS as f32;
+            let color = if level >= top {
+                zone_color(top)
+            } else {
+                theme::colors().muted
+            };
+            div()
+                .absolute()
+                .bottom(px(k as f32 * 10.))
+                .w_full()
+                .h(px(6.))
+                .rounded(px(2.))
+                .bg(rgb(color))
+        })
+        .collect()
 }
 
 #[cfg(test)]
