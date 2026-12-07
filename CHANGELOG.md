@@ -7,9 +7,12 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07
+
 ### Changed
 - The mixer adopts the current Flup Design System: round gain and send controls, aligned gain and stereo level readouts, and consistent widths across input, bus, and hardware strips. The Bar and LED meter styles remain available.
 - Settings, presets, device pickers, and patchbay cards use the updated surface treatment. Dialogs keep Close visible beneath scrolling content.
+- Includes the [0.5.9] changes; that version was tagged but not published.
 
 ## [0.5.9] - 2026-12-03
 
@@ -119,7 +122,8 @@ First release.
 - TOML persistence in `~/.config/flupmix/config.toml`, system tray (StatusNotifierItem) with keep-running on window close.
 - Desktop entry, icon and `install.sh` for per-user installation.
 
-[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.5.9...HEAD
+[Unreleased]: https://github.com/Niller2005/flupmix/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Niller2005/flupmix/compare/v0.5.8...v0.6.0
 [0.5.9]: https://github.com/Niller2005/flupmix/compare/v0.5.8...v0.5.9
 [0.5.8]: https://github.com/Niller2005/flupmix/compare/v0.5.7...v0.5.8
 [0.5.7]: https://github.com/Niller2005/flupmix/compare/v0.5.6...v0.5.7
