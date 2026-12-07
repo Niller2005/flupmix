@@ -7,7 +7,7 @@ use std::{
 };
 
 use flupmix_core::settings::Palette;
-use gpui::{rgb, App, Rgba};
+use gpui::{rgb, rgba, App, Rgba};
 
 #[allow(dead_code)]
 mod flup;
@@ -16,6 +16,8 @@ pub(crate) use flup::Colors;
 pub use flup::{
     FONT_MONO, FONT_SANS, RADIUS, SPACE_1, SPACE_2, SPACE_3, SPACE_4, SPACE_5, SPACE_6,
 };
+
+pub(crate) const RADIUS_XL: f32 = RADIUS * 1.4;
 
 static ACTIVE_PALETTE: AtomicU8 = AtomicU8::new(0);
 
@@ -35,6 +37,17 @@ pub(crate) fn colors() -> &'static Colors {
 
 fn is_dark() -> bool {
     ACTIVE_PALETTE.load(Ordering::Relaxed) as usize == palette_index(Palette::Dark)
+}
+
+/// Black modal scrim: 60% in dark mode, 40% in light mode.
+pub(crate) fn overlay() -> Rgba {
+    rgba(if is_dark() { 0x99 } else { 0x66 })
+}
+
+/// Slider and off-switch thumb: light ink in dark mode, white in light mode.
+pub(crate) fn switch_thumb() -> u32 {
+    let colors = colors();
+    if is_dark() { colors.foreground } else { colors.background }
 }
 
 /// Hover paints the next surface step: `popover` in dark, `secondary` in light.

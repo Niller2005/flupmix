@@ -23,6 +23,10 @@ use crate::theme;
 const CARD_WIDTH: f32 = 260.0;
 const HEADER_HEIGHT: f32 = 56.0;
 const PORT_HEIGHT: f32 = 24.0;
+const CARD_BORDER: f32 = 1.0;
+const PORT_ROW_WIDTH: f32 = (CARD_WIDTH - 2.0 * CARD_BORDER) / 2.0;
+const PORT_ROW_PADDING: f32 = 2.0;
+const SOCKET_SIZE: f32 = 10.0;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Position {
@@ -46,6 +50,26 @@ impl Position {
     fn pixels(self) -> Point<Pixels> {
         point(px(self.x), px(self.y))
     }
+}
+
+// Row origins and socket centres are card-local, including its inside border.
+fn port_row_origin(side: usize, row: usize) -> Position {
+    Position::new(
+        CARD_BORDER + side as f32 * PORT_ROW_WIDTH,
+        HEADER_HEIGHT + row as f32 * PORT_HEIGHT,
+    )
+}
+
+fn port_center(side: usize, row: usize) -> Position {
+    let inset = PORT_ROW_PADDING + SOCKET_SIZE / 2.0;
+    port_row_origin(side, row).plus(Position::new(
+        if side == 0 {
+            inset
+        } else {
+            PORT_ROW_WIDTH - inset
+        },
+        PORT_HEIGHT / 2.0,
+    ))
 }
 
 fn column(media_class: &str, ours: bool) -> usize {
@@ -424,10 +448,7 @@ impl PatchbayView {
                 self.ports.push(PortHit {
                     id: port.id,
                     dir: port.dir,
-                    position: position.plus(self.pan).plus(Position::new(
-                        if side == 0 { 8.0 } else { CARD_WIDTH - 8.0 },
-                        HEADER_HEIGHT + rows[side] as f32 * PORT_HEIGHT + PORT_HEIGHT / 2.0,
-                    )),
+                    position: position.plus(self.pan).plus(port_center(side, rows[side])),
                 });
                 rows[side] += 1;
             }
@@ -642,7 +663,7 @@ impl PatchbayView {
         let mut rows = [0usize; 2];
         let ports = self.node_ports(node.id).map(|port| {
             let side = usize::from(port.dir == PortDir::Out);
-            let top = HEADER_HEIGHT + rows[side] as f32 * PORT_HEIGHT;
+            let origin = port_row_origin(side, rows[side]);
             rows[side] += 1;
             let compatible = self.target == Some(port.id);
             let color = if compatible {
@@ -654,17 +675,18 @@ impl PatchbayView {
             };
             div()
                 .absolute()
-                .top(px(top))
-                .left(px(if side == 0 { 3.0 } else { CARD_WIDTH / 2.0 }))
-                .w(px(CARD_WIDTH / 2.0 - 3.0))
+                .top(px(origin.y - CARD_BORDER))
+                .left(px(origin.x - CARD_BORDER))
+                .w(px(PORT_ROW_WIDTH))
                 .h(px(PORT_HEIGHT))
+                .px(px(PORT_ROW_PADDING))
                 .flex()
                 .items_center()
-                .gap_1()
+                .gap(px(4.0))
                 .when(side == 1, |el| el.flex_row_reverse())
                 .child(
                     div()
-                        .size(px(10.0))
+                        .size(px(SOCKET_SIZE))
                         .flex_shrink_0()
                         .rounded_full()
                         .bg(rgb(color))
@@ -690,7 +712,7 @@ impl PatchbayView {
             .top(px(position.y))
             .w(px(CARD_WIDTH))
             .h(px(self.node_height(node.id)))
-            .rounded(px(theme::RADIUS))
+            .rounded(px(theme::RADIUS_XL))
             .border_1()
             .border_color(rgb(if node.ours {
                 theme::colors().primary
@@ -701,38 +723,44 @@ impl PatchbayView {
             .overflow_hidden()
             .child(
                 div()
-                    .h(px(HEADER_HEIGHT))
-                    .px_4()
-                    .py_2()
-                    .cursor_move()
-                    .border_b_1()
-                    .border_color(rgb(theme::colors().border))
-                    .bg(rgb(theme::hover()))
+                    .relative()
+                    .size_full()
                     .child(
                         div()
-                            .text_sm()
-                            .font_weight(gpui::FontWeight::SEMIBOLD)
-                            .text_color(rgb(if node.ours {
-                                theme::colors().primary
-                            } else {
-                                theme::colors().foreground
-                            }))
-                            .overflow_hidden()
-                            .text_ellipsis()
-                            .child(if node.description.is_empty() {
-                                node.name.clone()
-                            } else {
-                                node.description.clone()
-                            }),
+                            .h(px(HEADER_HEIGHT - CARD_BORDER))
+                            .px(px(16.0))
+                            .py(px(8.0))
+                            .rounded_t(px(theme::RADIUS_XL - CARD_BORDER))
+                            .cursor_move()
+                            .border_b_1()
+                            .border_color(rgb(theme::colors().border))
+                            .bg(rgb(theme::hover()))
+                            .child(
+                                div()
+                                    .text_sm()
+                                    .font_weight(gpui::FontWeight::SEMIBOLD)
+                                    .text_color(rgb(if node.ours {
+                                        theme::colors().primary
+                                    } else {
+                                        theme::colors().foreground
+                                    }))
+                                    .overflow_hidden()
+                                    .text_ellipsis()
+                                    .child(if node.description.is_empty() {
+                                        node.name.clone()
+                                    } else {
+                                        node.description.clone()
+                                    }),
+                            )
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(rgb(theme::colors().muted_foreground))
+                                    .child(node.media_class.clone()),
+                            ),
                     )
-                    .child(
-                        div()
-                            .text_xs()
-                            .text_color(rgb(theme::colors().muted_foreground))
-                            .child(node.media_class.clone()),
-                    ),
+                    .children(ports),
             )
-            .children(ports)
     }
 }
 
@@ -926,6 +954,27 @@ mod tests {
             natural_name_cmp("in_99999999999999999999_FL", "in_10_FL"),
             Ordering::Greater
         );
+    }
+
+    #[test]
+    fn cables_meet_inset_sockets_after_node_moves_and_canvas_pans() {
+        for (origin, pan) in [
+            (Position::default(), Position::default()),
+            (Position::new(24.0, 370.0), Position::new(-112.0, 48.0)),
+            (Position::new(-45.5, 96.25), Position::new(12.25, -205.5)),
+        ] {
+            for row in [0, 1, 128] {
+                let offset = origin.plus(pan);
+                let input = offset.plus(port_center(0, row));
+                let output = offset.plus(port_center(1, row));
+                let y = offset.y + 68.0 + row as f32 * PORT_HEIGHT;
+                assert_eq!(input, Position::new(offset.x + 8.0, y));
+                assert_eq!(output, Position::new(offset.x + CARD_WIDTH - 8.0, y));
+                let points = curve(output, input);
+                assert_eq!(sample_bezier(points, 0.0), output);
+                assert_eq!(sample_bezier(points, 1.0), input);
+            }
+        }
     }
 
     #[test]

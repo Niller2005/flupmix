@@ -7,6 +7,10 @@ section matching the pushed tag as the GitHub release notes.
 
 ## [Unreleased]
 
+### Changed
+- The mixer adopts the current Flup Design System: round gain and send controls, aligned gain and stereo level readouts, and consistent widths across input, bus, and hardware strips. The Bar and LED meter styles remain available.
+- Settings, presets, device pickers, and patchbay cards use the updated surface treatment. Dialogs keep Close visible beneath scrolling content.
+
 ## [0.5.9] - 2026-12-03
 
 ### Changed

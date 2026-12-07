@@ -7,12 +7,12 @@ use gpui::{div, prelude::*, px, rgb, rgba, Div, ElementId, SharedString, Statefu
 pub(crate) fn kbd(text: impl Into<SharedString>) -> Div {
     div()
         .px(px(theme::SPACE_1))
-        .rounded(px(theme::RADIUS))
+        .rounded(px(theme::RADIUS * 0.6))
         .border_1()
         .border_color(rgb(theme::colors().input))
         .bg(rgb(theme::colors().muted))
-        .font_family(theme::FONT_MONO)
-        .text_size(px(11.))
+        .font_family(theme::FONT_SANS)
+        .text_xs()
         .text_color(rgb(theme::colors().muted_foreground))
         .child(text.into())
 }

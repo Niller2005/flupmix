@@ -6,7 +6,7 @@ use gpui::{
     MouseMoveEvent, MouseUpEvent, Pixels, Render, Window,
 };
 
-use crate::{app::MixerModel, theme, widgets::{drag_gain, wheel_delta}};
+use crate::{app::MixerModel, theme, widgets::{drag_gain, slider_thumb, wheel_delta}};
 
 fn gain_at_x(x: Pixels, bounds: Bounds<Pixels>) -> f32 {
     let position = f32::from(x - bounds.origin.x) / f32::from(bounds.size.width).max(1.);
@@ -95,14 +95,11 @@ impl Render for SendSlider {
             .child(
                 div()
                     .id("send-level")
+                    .group("send-slider")
                     .relative()
                     .flex_1()
                     .min_w_0()
-                    .h(px(10.))
-                    .border_1()
-                    .border_color(rgb(theme::colors().input))
-                    .rounded(px(2.))
-                    .bg(rgb(theme::colors().background))
+                    .h(px(20.))
                     .cursor_pointer()
                     .child(
                         canvas(
@@ -121,7 +118,10 @@ impl Render for SendSlider {
                                 );
                                 window.on_mouse_event(move |_: &MouseUpEvent, phase, _, cx| {
                                     if phase.bubble() {
-                                        let _ = on_up.update(cx, |this, _| this.dragging = false);
+                                        let _ = on_up.update(cx, |this, cx| {
+                                            this.dragging = false;
+                                            cx.notify();
+                                        });
                                     }
                                 });
                             },
@@ -133,21 +133,20 @@ impl Render for SendSlider {
                         div()
                             .absolute()
                             .left_0()
-                            .top_0()
-                            .h_full()
-                            .w(relative(position))
-                            .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().border })),
+                            .top(px(8.))
+                            .h(px(4.)).w_full().rounded_full()
+                            .bg(rgb(theme::colors().muted))
+                            .child(div().absolute().left_0().h_full()
+                                .w(relative(position)).rounded_full()
+                                .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().muted_foreground }))),
                     )
                     .child(
                         div()
                             .absolute()
                             .left(relative(position))
-                            .ml(px(-3.))
-                            .top(px(-3.))
-                            .w(px(6.))
-                            .h(px(14.))
-                            .rounded(px(2.))
-                            .bg(rgb(if self.dragging { theme::colors().primary } else if enabled { theme::colors().foreground } else { theme::colors().muted_foreground })),
+                            .ml(px(-10.))
+                            .top_0()
+                            .child(slider_thumb(12., !enabled, None, self.dragging, "send-slider")),
                     )
                     .on_mouse_down(
                         MouseButton::Left,
@@ -158,6 +157,7 @@ impl Render for SendSlider {
                             } else {
                                 this.at(event.position.x, cx);
                             }
+                            cx.notify();
                             cx.stop_propagation();
                         }),
                     )
@@ -180,7 +180,7 @@ impl Render for SendSlider {
                     .w(px(42.))
                     .flex_none()
                     .font_family(theme::FONT_MONO)
-                    .text_xs()
+                    .text_size(px(12.)).line_height(px(16.)).text_right()
                     .text_color(rgb(theme::colors().foreground))
                     .child(format!("{gain:+.1}")),
             )
@@ -199,6 +199,8 @@ mod tests {
         assert!((gain_at_x(px(300.), bounds) - db::MAX_DB).abs() < 0.001);
         let unity = bounds.origin.x + bounds.size.width * db::pos_from_db(0.);
         assert!(gain_at_x(unity, bounds).abs() < 0.001);
+        assert_eq!(gain_at_x(bounds.origin.x, bounds), db::MIN_DB);
+        assert_eq!(gain_at_x(bounds.origin.x + bounds.size.width, bounds), db::MAX_DB);
     }
 
     #[test]

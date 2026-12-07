@@ -87,7 +87,7 @@ fn section(label: &'static str) -> Div {
     div().flex().flex_col().gap_2().child(
         div()
             .text_sm()
-            .font_family(theme::FONT_MONO)
+            .font_weight(gpui::FontWeight::SEMIBOLD)
             .text_color(rgb(theme::colors().muted_foreground))
             .child(label),
     )
@@ -140,14 +140,16 @@ impl SettingsDialog {
         row(label).child(
             div()
                 .id(("settings-toggle", toggle as usize))
-                .relative().w(px(36.)).h(px(20.))
-                .rounded(px(theme::RADIUS)).border_1()
-                .border_color(rgb(if enabled { theme::colors().primary } else { theme::colors().input }))
-                .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().background }))
+                .w_8().h_6().flex().items_center()
                 .cursor_pointer()
-                .child(div().absolute().left(px(if enabled { 17. } else { 1. })).top(px(1.))
-                    .size(px(16.)).rounded_full()
-                    .bg(rgb(if enabled { theme::colors().primary_foreground } else { theme::colors().muted_foreground })))
+                .child(
+                    div().relative().w_full().h(px(18.)).rounded_full().border_1()
+                        .border_color(rgb(if enabled { theme::colors().primary } else { theme::colors().input }))
+                        .bg(rgb(if enabled { theme::colors().primary } else { theme::colors().input }))
+                        .child(div().absolute().left(px(if enabled { 14. } else { 0. })).top_0()
+                            .size(px(16.)).rounded_full()
+                            .bg(rgb(if enabled { theme::colors().primary_foreground } else { theme::switch_thumb() }))),
+                )
                 .on_click(cx.listener(move |this, _, _, cx| this.toggle(toggle, cx))),
         )
     }
@@ -171,7 +173,7 @@ impl SettingsDialog {
                 .items_center()
                 .gap_2()
                 .child(
-                    button(("settings-decrease", number as usize), "−", false).w_8().px_0()
+                    button(("settings-decrease", number as usize), "−", false).w_7().h_7().px_0()
                         .on_click(cx.listener(move |this, _, _, cx| this.step(number, -1.0, cx))),
                 )
                 .child(
@@ -183,7 +185,7 @@ impl SettingsDialog {
                         .child(number.display(value)),
                 )
                 .child(
-                    button(("settings-increase", number as usize), "+", false).w_8().px_0()
+                    button(("settings-increase", number as usize), "+", false).w_7().h_7().px_0()
                         .on_click(cx.listener(move |this, _, _, cx| this.step(number, 1.0, cx))),
                 ),
         )
@@ -191,12 +193,13 @@ impl SettingsDialog {
 
     fn meter_rate(&self, cx: &Context<Self>) -> Div {
         let rate = self.settings.read(cx).values.meter_hz;
-        row("Refresh rate").child(div().flex().gap_1().children([30_u32, 60].map(|hz| {
+        row("Refresh rate").child(div().flex().gap_2().children([30_u32, 60].map(|hz| {
             button(
                 ("settings-meter-hz", hz as usize),
                 format!("{hz} Hz"),
                 rate == hz,
             )
+            .w(px(60.)).h_7().px_0()
             .on_click(cx.listener(move |this, _, _, cx| {
                 this.settings.update(cx, |settings, cx| {
                     settings.change(cx, |values| values.meter_hz = hz);
@@ -207,12 +210,13 @@ impl SettingsDialog {
 
     fn meter_style(&self, cx: &Context<Self>) -> Div {
         let style = self.settings.read(cx).values.meter_style;
-        row("Meter style").child(div().flex().gap_1().children(MeterStyle::ALL.map(|option| {
+        row("Meter style").child(div().flex().gap_2().children(MeterStyle::ALL.map(|option| {
             button(
                 ("settings-meter-style", option as usize),
                 option.label(),
                 style == option,
             )
+            .w(px(60.)).h_7().px_0()
             .on_click(cx.listener(move |this, _, _, cx| {
                 this.settings.update(cx, |settings, cx| {
                     settings.change(cx, |values| values.meter_style = option);
@@ -245,16 +249,12 @@ impl Render for SettingsDialog {
         div()
             .id("settings-content")
             .w_full()
-            .max_h(gpui::px(500.))
-            .min_h_0()
-            .overflow_y_scroll()
             .text_color(rgb(theme::colors().foreground))
             .child(
                 div()
                     .flex()
                     .flex_col()
                     .gap_6()
-                    .pr_2()
                     .child(
                         div()
                             .text_xs()
@@ -293,8 +293,8 @@ impl Render for SettingsDialog {
                     )))
                     .child(
                         section("Meters")
-                            .child(self.meter_style(cx))
                             .child(self.meter_rate(cx))
+                            .child(self.meter_style(cx))
                             .child(self.number_row("Peak hold", Number::PeakHold, cx))
                             .child(self.number_row("Fall-off", Number::MeterFall, cx))
                             .child(self.number_row("Clip threshold", Number::Clip, cx)),

@@ -40,7 +40,7 @@ pub(crate) fn tone_button(
             theme::colors().foreground
         }))
         .text_xs()
-        .font_family(theme::FONT_MONO)
+        .font_family(theme::FONT_SANS)
         .cursor_pointer()
         .hover(move |s| {
             if active {

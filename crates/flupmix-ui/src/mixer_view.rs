@@ -19,15 +19,19 @@ use gpui::{
 };
 use std::{cell::Cell, collections::HashMap, rc::Rc, sync::Arc, time::Duration};
 
+const STRIP_WIDTH: f32 = 164.;
+const STRIP_MIN_HEIGHT: f32 = 878.;
+const STRIP_ABOVE_CONTROLS: f32 = 554.;
+
 // Reserve identical routing/control space below every fader, including bus cards.
 fn control_stack_height(bus_count: usize) -> gpui::Pixels {
-    px(212. + bus_count as f32 * 64.)
+    px(132. + bus_count as f32 * 64.)
 }
 
 fn bus_section_width(bus_count: usize, window_width: gpui::Pixels) -> gpui::Pixels {
     // Include the section's left gutter/border and every inter-card gap.
-    let natural = 17. + (bus_count + 1) as f32 * 150. + bus_count as f32 * 8.;
-    let available = (f32::from(window_width) - 32. - 16. - 164.).max(150.);
+    let natural = 17. + (bus_count + 1) as f32 * STRIP_WIDTH + bus_count as f32 * 8.;
+    let available = (f32::from(window_width) - 48. - STRIP_WIDTH).max(STRIP_WIDTH);
     px(natural.min(available))
 }
 
@@ -250,7 +254,7 @@ impl MixerView {
             .flex_none()
             .px_4()
             .child(
-                group("INPUTS")
+                group("Inputs")
                     .child(button("remove-input", "−", false).w_8().px_0().on_click(cx.listener(
                         move |this, _, _, cx| {
                             if let Some(id) = last_strip {
@@ -287,7 +291,7 @@ impl MixerView {
             )
             .child(div().flex_1())
             .child(
-                group("BUSES")
+                group("Buses")
                     .child(button("remove-bus", "−", false).w_8().px_0().on_click(cx.listener(
                         move |this, _, _, cx| {
                             if let Some(id) = last_bus {
@@ -325,12 +329,12 @@ impl MixerView {
         let buses: Vec<_> = state
             .buses
             .iter()
-            .map(|b| (b.id, b.name.to_uppercase()))
+            .map(|b| (b.id, b.name.clone()))
             .collect();
         let virtual_strip = matches!(strip.source, StripSource::Virtual);
         let (source, missing) = match &strip.source {
-            StripSource::Virtual => ("VIRTUAL SINK".into(), false),
-            StripSource::Device { node_name: None } => ("System default ▾".into(), false),
+            StripSource::Virtual => ("Virtual sink".into(), false),
+            StripSource::Device { node_name: None } => ("System default".into(), false),
             StripSource::Device {
                 node_name: Some(name),
             } => self
@@ -338,8 +342,8 @@ impl MixerView {
                 .sources
                 .iter()
                 .find(|d| &d.node_name == name)
-                .map(|d| (format!("{} ▾", d.description), false))
-                .unwrap_or_else(|| (format!("Missing: {name} ▾"), true)),
+                .map(|d| (d.description.clone(), false))
+                .unwrap_or_else(|| (format!("Missing: {name}"), true)),
         };
         let name = self.name(Target::Strip(id), &strip.name, cx);
         let fader = self.fader(
@@ -349,20 +353,19 @@ impl MixerView {
             strip.gain_db,
             cx,
         );
-        let hw_name = self.model.read(cx).state.hw.name.to_uppercase();
+        let hw_name = self.model.read(cx).state.hw.name.clone();
         let controls_height = control_stack_height(buses.len());
         let hw_slider = self.send_slider(id, None, cx);
         div()
             .id(("strip", id))
-            .w(px(164.))
-            .min_w(px(164.))
+            .w(px(STRIP_WIDTH))
             .h_full()
             .flex_shrink_0()
             .flex()
             .flex_col()
             .gap_2()
             .p_4()
-            .rounded(px(theme::RADIUS))
+            .rounded(px(theme::RADIUS_XL))
             .border_1()
             .border_color(rgb(theme::colors().border))
             .bg(rgb(theme::colors().card))
@@ -373,27 +376,23 @@ impl MixerView {
                     .flex()
                     .gap_1()
                     .child(div().flex_1().min_w_0().child(name))
-                    .child(button(("delete-strip", id), "×", false).px_2().on_click(
+                    .child(button(("delete-strip", id), "×", false).w_6().h_6().px_0().on_click(
                         cx.listener(move |this, _, _, cx| this.change(cx, |s| s.remove_strip(id))),
                     )),
             )
             .child(
                 div()
                     .id(("source", id))
-                    .h_8()
+                    .h_6()
                     .flex_none()
                     .overflow_hidden()
+                    .text_ellipsis()
                     .text_xs()
                     .text_color(rgb(if missing {
                         theme::colors().warning
                     } else {
                         theme::colors().muted_foreground
                     }))
-                    .when(!virtual_strip, |d| {
-                        d.cursor_pointer().on_click(
-                            cx.listener(move |this, _, w, cx| this.show(Menu::Source(id), w, cx)),
-                        )
-                    })
                     .child(source),
             )
             .child(fader)
@@ -405,35 +404,19 @@ impl MixerView {
                     .flex_col()
                     .gap_2()
                     .child(
-                        div()
-                            .h_4()
-                            .flex_none()
-                            .font_family(theme::FONT_MONO)
-                            .text_xs()
-                            .text_color(rgb(theme::colors().muted_foreground))
-                            .child("HW"),
-                    )
-                    .child(
-                        button(("hw-send", id), hw_name, strip.hw).on_click(cx.listener(
-                            move |this, _, _, cx| {
-                                this.change(cx, |s| {
-                                    if let Some(s) = s.strip_mut(id) {
-                                        s.hw = !s.hw;
-                                    }
-                                })
-                            },
-                        )),
-                    )
-                    .child(hw_slider)
-                    .child(
-                        div()
-                            .h_4()
-                            .flex_none()
-                            .mt_2()
-                            .font_family(theme::FONT_MONO)
-                            .text_xs()
-                            .text_color(rgb(theme::colors().muted_foreground))
-                            .child("BUS"),
+                        div().h(px(56.)).flex_none().flex().flex_col().gap_1()
+                            .child(
+                                button(("hw-send", id), hw_name, strip.hw).on_click(cx.listener(
+                                    move |this, _, _, cx| {
+                                        this.change(cx, |s| {
+                                            if let Some(s) = s.strip_mut(id) {
+                                                s.hw = !s.hw;
+                                            }
+                                        })
+                                    },
+                                )),
+                            )
+                            .child(hw_slider),
                     )
                     .children(buses.into_iter().map(|(bus, name)| {
                         let slider = self.send_slider(id, Some(bus), cx);
@@ -465,7 +448,6 @@ impl MixerView {
                             )
                             .child(slider)
                     }))
-                    .child(div().h_2().flex_none())
                     .child(
                         div()
                             .flex()
@@ -477,7 +459,7 @@ impl MixerView {
                                     strip.mute,
                                     theme::colors().destructive,
                                 )
-                                .flex_1()
+                                .flex_1().min_w_0()
                                 .on_click(cx.listener(
                                     move |this, _, _, cx| {
                                         this.change(cx, |s| {
@@ -490,7 +472,7 @@ impl MixerView {
                             )
                             .child(
                                 tone_button(("solo", id), "S", strip.solo, theme::colors().warning)
-                                    .flex_1()
+                                    .flex_1().min_w_0()
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         this.change(cx, |s| {
                                             if let Some(s) = s.strip_mut(id) {
@@ -505,34 +487,23 @@ impl MixerView {
                             tone_button(
                                 ("apps", id),
                                 if strip.catch_all {
-                                    "APPS · ALL"
+                                    "Apps · all"
                                 } else {
-                                    "APPS"
+                                    "Apps"
                                 },
                                 strip.catch_all,
                                 theme::colors().chart_5,
                             )
+                            .h_7()
                             .on_click(
                                 cx.listener(move |this, _, w, cx| this.show(Menu::Apps(id), w, cx)),
                             ),
                         )
                     })
                     .when(!virtual_strip, |d| {
-                        d.child(
-                            div()
-                                .h_8()
-                                .flex_none()
-                                .flex()
-                                .items_center()
-                                .justify_center()
-                                .rounded(px(theme::RADIUS))
-                                .border_1()
-                                .border_color(rgb(theme::colors().border))
-                                .font_family(theme::FONT_MONO)
-                                .text_xs()
-                                .text_color(rgb(theme::colors().muted_foreground))
-                                .child("HARDWARE"),
-                        )
+                        d.child(button(("source-picker", id), "Hardware", false).h_7().on_click(
+                            cx.listener(move |this, _, w, cx| this.show(Menu::Source(id), w, cx)),
+                        ))
                     }),
             )
             .into_any_element()
@@ -560,10 +531,10 @@ impl MixerView {
                     .sinks
                     .iter()
                     .find(|s| &s.node_name == name)
-                    .map(|s| format!("{} ▾", s.description))
-                    .unwrap_or_else(|| format!("Missing: {name} ▾"))
+                    .map(|s| s.description.clone())
+                    .unwrap_or_else(|| format!("Missing: {name}"))
             })
-            .unwrap_or_else(|| "System default ▾".into());
+            .unwrap_or_else(|| "System default".into());
         let sink_missing = state
             .hw
             .sink
@@ -573,14 +544,14 @@ impl MixerView {
         let name = self.name(target, &name, cx);
         let fader = self.fader(target, slot, true, gain, cx);
         div()
-            .w(px(150.))
+            .w(px(STRIP_WIDTH))
             .h_full()
             .flex_none()
             .flex()
             .flex_col()
             .gap_2()
             .p_4()
-            .rounded(px(theme::RADIUS))
+            .rounded(px(theme::RADIUS_XL))
             .border_1()
             .border_color(rgb(if hardware {
                 theme::colors().primary
@@ -596,23 +567,20 @@ impl MixerView {
             .child(
                 div()
                     .id(("bus-device", slot))
-                    .h_8()
+                    .h_6()
                     .flex_none()
+                    .overflow_hidden()
+                    .text_ellipsis()
                     .text_xs()
-                    .font_family(theme::FONT_MONO)
                     .text_color(rgb(if sink_missing && hardware {
                         theme::colors().warning
                     } else {
                         theme::colors().primary
                     }))
-                    .when(hardware, |d| {
-                        d.cursor_pointer()
-                            .on_click(cx.listener(|this, _, w, cx| this.show(Menu::Sink, w, cx)))
-                    })
                     .child(if hardware {
                         sink
                     } else {
-                        format!("VIRTUAL OUT {slot:02}")
+                        format!("Virtual out {slot:02}")
                     }),
             )
             .child(fader)
@@ -639,7 +607,7 @@ impl MixerView {
                             })),
                     )
                     .when(!hardware, |d| {
-                        d.child(button(("delete-bus", slot), "REMOVE", false).on_click(
+                        d.child(button(("delete-bus", slot), "Remove", false).h_7().on_click(
                             cx.listener(move |this, _, _, cx| {
                                 if let Target::Bus(id) = target {
                                     this.change(cx, |s| s.remove_bus(id));
@@ -647,7 +615,11 @@ impl MixerView {
                             }),
                         ))
                     })
-                    .when(hardware, |d| d.child(div().h_8().flex_none())),
+                    .when(hardware, |d| {
+                        d.child(button("output-picker", "Hardware", false).h_7().on_click(
+                            cx.listener(|this, _, w, cx| this.show(Menu::Sink, w, cx)),
+                        ))
+                    }),
             )
             .into_any_element()
     }
@@ -699,7 +671,7 @@ impl MixerView {
             .flex()
             .flex_col()
             .gap_4()
-            .child(format!("APP ROUTING / {}", strip.name))
+            .child(format!("App routing · {}", strip.name))
             .child(
                 tone_button(
                     "catch-all",
@@ -720,7 +692,7 @@ impl MixerView {
                 div()
                     .text_xs()
                     .text_color(rgb(theme::colors().muted_foreground))
-                    .child("RUNNING APPS"),
+                    .child("Running apps"),
             )
             .when(running.is_empty(), |d| {
                 d.child(
@@ -765,8 +737,8 @@ impl MixerView {
             }))
             .children(
                 [
-                    (false, "ASSIGNED", strip.apps),
-                    (true, "BLOCKED", strip.blocked),
+                    (false, "Assigned", strip.apps),
+                    (true, "Blocked", strip.blocked),
                 ]
                 .into_iter()
                 .map(|(blocked, heading, patterns)| {
@@ -812,7 +784,7 @@ impl MixerView {
                 div()
                     .text_xs()
                     .text_color(rgb(theme::colors().muted_foreground))
-                    .child("MANUAL PATTERN · binary equals / app name contains"),
+                    .child("Manual pattern · binary equals / app name contains"),
             )
             .child(self.pattern.clone())
             .child(
@@ -848,7 +820,7 @@ impl MixerView {
                     .flex()
                     .flex_col()
                     .gap_4()
-                    .child("ADD INPUT")
+                    .child("Add input")
                     .child(
                         button("new-virtual", "Virtual · application audio", false).on_click(
                             cx.listener(|this, _, _, cx| {
@@ -881,7 +853,7 @@ impl MixerView {
                         .flex()
                         .flex_col()
                         .gap_2()
-                        .child("CAPTURE SOURCE")
+                        .child("Capture source")
                         .child(button("default-capture", "System default", false).on_click(
                             cx.listener(move |this, _, _, cx| {
                                 this.change(cx, |state| {
@@ -916,7 +888,7 @@ impl MixerView {
                         .flex()
                         .flex_col()
                         .gap_2()
-                        .child("HARDWARE OUTPUT")
+                        .child("Hardware output")
                         .child(button("default-sink", "System default", false).on_click(
                             cx.listener(|this, _, _, cx| {
                                 this.change(cx, |state| state.hw.sink = None);
@@ -949,7 +921,7 @@ impl MixerView {
             .flex()
             .items_center()
             .justify_center()
-            .bg(gpui::rgba((theme::colors().background << 8) | 0x99))
+            .bg(theme::overlay())
             .child(
                 div()
                     .id("mixer-popover")
@@ -960,9 +932,10 @@ impl MixerView {
                         _ => 420.,
                     }))
                     .max_h(px(600.))
-                    .overflow_y_scroll()
-                    .p_6()
-                    .rounded(px(theme::RADIUS))
+                    .flex()
+                    .flex_col()
+                    .overflow_hidden()
+                    .rounded(px(theme::RADIUS_XL))
                     .border_1()
                     .border_color(rgb(theme::colors().border))
                     .bg(rgb(theme::colors().popover))
@@ -970,15 +943,25 @@ impl MixerView {
                         this.menu = None;
                         cx.notify();
                     }))
-                    .child(div().flex().justify_end().mb_4().child(
-                        button("close-popup", "Close · Esc", false).on_click(cx.listener(
-                            |this, _, _, cx| {
-                                this.menu = None;
-                                cx.notify();
-                            },
-                        )),
-                    ))
-                    .child(contents),
+                    .child(
+                        div().id("mixer-dialog-scroll").min_h_0().overflow_y_scroll().p_4()
+                            .when(menu == Menu::Settings, |body| {
+                                body.child(div().mb_2().text_base().font_weight(gpui::FontWeight::SEMIBOLD).child("Settings"))
+                            })
+                            .child(contents),
+                    )
+                    .child(
+                        div().flex_none().flex().justify_end().p_4()
+                            .rounded_b(px(theme::RADIUS_XL - 1.))
+                            .border_t_1().border_color(rgb(theme::colors().border))
+                            .bg(rgb(theme::colors().muted_subtle))
+                            .child(button("close-popup", "Close · Esc", false).h_7().on_click(
+                                cx.listener(|this, _, _, cx| {
+                                    this.menu = None;
+                                    cx.notify();
+                                }),
+                            )),
+                    ),
             )
             .into_any_element()
     }
@@ -989,7 +972,7 @@ impl Render for MixerView {
         let state = &self.model.read(cx).state;
         let strip_ids: Vec<_> = state.strips.iter().map(|s| s.id).collect();
         let bus_ids: Vec<_> = state.buses.iter().map(|b| b.id).collect();
-        let minimum_height = px(584.) + control_stack_height(state.buses.len());
+        let minimum_height = px(STRIP_MIN_HEIGHT).max(px(STRIP_ABOVE_CONTROLS) + control_stack_height(state.buses.len()));
         let bus_section_width = bus_section_width(state.buses.len(), window.viewport_size().width);
         self.names.retain(|key, _| match key {
             Target::Strip(id) => strip_ids.contains(id),
@@ -1076,7 +1059,7 @@ mod tests {
 
     #[test]
     fn buses_use_their_natural_width_when_there_is_room() {
-        assert_eq!(bus_section_width(4, px(2552.)), px(799.));
+        assert_eq!(bus_section_width(4, px(2552.)), px(869.));
     }
 
     #[test]

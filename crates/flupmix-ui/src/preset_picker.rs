@@ -135,7 +135,7 @@ impl Render for PresetPicker {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let overwriting = matches!(self.confirmation, Some(Confirmation::Overwrite(_)));
         div().flex().flex_col().gap_4()
-            .child(div().font_family(theme::FONT_MONO).text_color(rgb(theme::colors().primary)).child("PRESETS"))
+            .child(div().text_base().font_weight(gpui::FontWeight::SEMIBOLD).child("Presets"))
             .child(div().text_sm().text_color(rgb(theme::colors().muted_foreground)).child("Preset name"))
             .child(div().flex().items_center().gap_2()
                 .child(div().flex_1().min_w_0().child(self.name.clone()))

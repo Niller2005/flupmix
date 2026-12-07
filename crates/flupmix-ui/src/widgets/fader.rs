@@ -2,7 +2,7 @@ use crate::{
     app::{MixerModel, Target},
     settings_model::SettingsModel,
     theme,
-    widgets::{drag_gain, wheel_delta},
+    widgets::{drag_gain, slider_thumb, wheel_delta},
 };
 use flupmix_core::{db, settings::MeterStyle, EngineHandle};
 use gpui::{
@@ -26,6 +26,7 @@ pub(crate) struct Fader {
     bounds: Rc<Cell<Bounds<Pixels>>>,
     dragging: bool,
     levels: [f32; 2],
+    current_level: f32,
     holds: [f32; 2],
     hold_since: [Instant; 2],
     last: Instant,
@@ -59,6 +60,7 @@ impl Fader {
             bounds: Rc::new(Cell::new(Bounds::default())),
             dragging: false,
             levels: [-60.; 2],
+            current_level: db::MIN_DB,
             holds: [-60.; 2],
             hold_since: [now; 2],
             last: now,
@@ -76,10 +78,8 @@ impl Fader {
     }
 
     fn at(&mut self, y: Pixels, cx: &mut Context<Self>) {
-        let b = self.bounds.get();
-        let position = 1. - f32::from(y - b.origin.y) / f32::from(b.size.height).max(1.);
         let snap = self.settings.read(cx).values.snap_to_zero;
-        self.set(drag_gain(db::db_from_pos(position), snap), cx);
+        self.set(drag_gain(gain_at_y(y, self.bounds.get()), snap), cx);
     }
 
     fn sample(&mut self, cx: &mut Context<Self>) {
@@ -92,7 +92,9 @@ impl Fader {
         } else {
             self.engine.shared.meters.strips[self.slot].take()
         };
-        let mut changed = false;
+        let current_level = stereo_level_db(pair);
+        let mut changed = current_level != self.current_level;
+        self.current_level = current_level;
         for (i, sample) in [pair.0, pair.1].into_iter().enumerate() {
             let peak = db::gain_to_db(sample).min(12.);
             let level = peak.max(self.levels[i] - preferences.meter_fall_db_per_sec * dt);
@@ -162,13 +164,14 @@ impl Render for Fader {
         let led = self.settings.read(cx).values.meter_style == MeterStyle::Led;
         let colors = theme::colors();
         div()
-            .flex_1().min_h(px(448.)).flex().flex_col().items_center().justify_center()
+            .flex_1().min_h(px(440.)).flex().flex_col().items_center().justify_start()
             .gap(px(theme::SPACE_2))
-            .child(div().h_4().font_family(theme::FONT_MONO).text_xs()
+            .child(div().h(px(16.)).font_family(theme::FONT_SANS).text_size(px(12.))
+                .line_height(px(16.))
                 .text_color(rgb(if clip { colors.destructive } else { colors.muted_foreground }))
-                .child(if clip { "■ CLIP" } else { "■ PEAK" }))
+                .child(if clip { "■ Clip" } else { "■ Peak" }))
             .child(
-                div().relative().w(px(108.)).h(px(416.)).flex_none()
+                div().relative().w(px(128.)).h(px(416.)).flex_none()
                     .child(
                         div().id("fader").group("gain-fader").relative().w(px(56.)).h(px(METER_HEIGHT))
                             .top(px(18.)).cursor_pointer()
@@ -192,32 +195,23 @@ impl Render for Fader {
                                     });
                                 },
                             ).absolute().inset_0())
-                            .child(div().absolute().left(px(37.)).w(px(6.)).h_full()
-                                .rounded(px(2.)).bg(rgb(colors.border))
+                            .child(div().absolute().left(px(38.)).w(px(4.)).h_full()
+                                .rounded_full().bg(rgb(colors.muted))
                                 .child(div().absolute().bottom_0().w_full()
-                                    .h(relative(db::pos_from_db(gain))).rounded(px(2.))
+                                    .h(relative(db::pos_from_db(gain))).rounded_full()
                                     .bg(rgb(if muted { colors.muted_foreground } else { colors.primary }))))
                             .children([(12., "+12"), (6., "+6"), (0., "0"), (-6., "-6"), (-20., "-20"), (-40., "-40"), (-60., "-60")].into_iter().map(|(tick, label)| {
-                                div().absolute().left_0().w(px(24.))
-                                    .top(relative(1. - db::pos_from_db(tick))).mt(px(-7.))
-                                    .font_family(theme::FONT_MONO).text_size(px(11.))
+                                div().absolute().left_0().w(px(22.)).h(px(16.))
+                                    .top(relative(1. - db::pos_from_db(tick))).mt(px(-8.))
+                                    .font_family(theme::FONT_MONO).text_size(px(12.))
+                                    .line_height(px(16.)).text_right()
                                     .text_color(rgb(if tick == 0. { colors.primary } else { colors.muted_foreground }))
                                     .child(label)
-                                    .child(div().absolute().left(px(28.)).top(px(7.)).w(px(4.)).h(px(1.))
+                                    .child(div().absolute().left(px(28.)).top(px(8.)).w(px(4.)).h(px(1.))
                                         .bg(rgb(if tick == 0. { colors.primary } else { colors.muted_foreground })))
                             }))
-                            .child(
-                                div().absolute().left(px(20.)).top(px(thumb_y - 11.))
-                                    .w(px(40.)).h(px(22.)).rounded(px(2.)).border_1()
-                                    .border_color(if self.dragging { rgb(colors.primary) } else { gpui::rgba(0) })
-                                    .group_hover("gain-fader", |s| s.border_color(rgb(colors.primary)))
-                            )
-                            .child(div().absolute().left(px(24.)).top(px(thumb_y - 7.))
-                                .w(px(32.)).h(px(14.)).rounded(px(2.)).border_2()
-                                .border_color(rgb(colors.background))
-                                .bg(rgb(if self.dragging { colors.primary } else if muted { colors.muted_foreground } else { colors.foreground }))
-                                .when(muted, |handle| handle.text_size(px(9.)).text_center()
-                                    .text_color(rgb(colors.background)).child("M")))
+                            .child(div().absolute().left(px(26.)).top(px(thumb_y - 14.))
+                                .child(slider_thumb(20., muted, Some("M"), self.dragging, "gain-fader")))
                             .on_mouse_down(MouseButton::Left, cx.listener(|this, ev: &gpui::MouseDownEvent, _, cx| {
                                 this.dragging = true;
                                 if ev.click_count == 2 {
@@ -239,34 +233,52 @@ impl Render for Fader {
                     .children((0..2).map(|i| {
                         let position = meter_position(self.levels[i]);
                         let peak = meter_position(self.holds[i]);
-                        div().absolute().left(px(64. + i as f32 * 10.)).top(px(18.))
-                            .w(px(6.)).h(px(METER_HEIGHT))
-                            .children(if led { led_segments(position, peak) } else { bar_segments(position) })
-                            .when(!led && peak > 0., |track| track.child(
-                                div().absolute().bottom(px((peak * (METER_HEIGHT - 6.)).round()))
-                                    .size(px(6.)).rounded(px(2.))
-                                    .bg(rgb(if peak >= 1. { colors.destructive } else { colors.foreground }))
+                        div().absolute().left(px(66. + i as f32 * 16.)).top(px(18.))
+                            .w(px(8.)).h(px(METER_HEIGHT))
+                            .rounded_full().overflow_hidden().when(!led, |track| track.bg(rgb(colors.muted)))
+                            .children(if led { led_segments(position) } else { bar_segments(position) })
+                            .when(peak > 0., |track| track.child(
+                                div().absolute().bottom(px((peak * (METER_HEIGHT - 2.)).round()))
+                                    .w_full().h(px(2.))
+                                    .bg(rgb(if peak <= position { colors.background } else { colors.foreground }))
                             ))
                     }))
-                    .children([(64., "L"), (74., "R")].into_iter().map(|(x, label)| {
-                        div().absolute().left(px(x)).top_0().text_size(px(9.))
+                    .children([(64., "L"), (80., "R")].into_iter().map(|(x, label)| {
+                        div().absolute().left(px(x)).top_0().w(px(12.)).h(px(16.))
+                            .text_size(px(12.)).line_height(px(16.)).text_center()
                             .font_family(theme::FONT_MONO).text_color(rgb(colors.muted_foreground)).child(label)
                     }))
                     .children([0., 0.5, 0.75, 1.].into_iter().map(|position| {
-                        div().absolute().left(px(84.)).top(px(18. + (1. - position) * METER_HEIGHT - 7.))
-                            .text_size(px(9.)).font_family(theme::FONT_MONO)
+                        div().absolute().left(px(96.)).w(px(32.)).h(px(16.))
+                            .top(px(18. + (1. - position) * METER_HEIGHT - 8.))
+                            .text_size(px(12.)).line_height(px(16.)).text_center().font_family(theme::FONT_MONO)
                             .text_color(rgb(colors.muted_foreground))
                             .child(format!("{:.0}%", position * 100.))
                     }))
-                    .child(div().absolute().left_0().top(px(392.)).w(px(64.))
-                        .font_family(theme::FONT_MONO).text_size(px(11.))
-                        .text_color(rgb(colors.foreground)).child(gain_label(gain))),
+                    // Eight glyphs at 12px (e.g. −59.7 dB) exceed 56px; keep the same centre.
+                    .child(div().absolute().left(px(-4.)).top(px(392.)).w(px(64.)).h(px(16.))
+                        .font_family(theme::FONT_MONO).text_size(px(12.))
+                        .line_height(px(16.)).text_center().whitespace_nowrap()
+                        .text_color(rgb(colors.foreground)).child(gain_label(gain)))
+                    .child(div().absolute().left(px(64.)).top(px(392.)).w(px(64.)).h(px(16.))
+                        .font_family(theme::FONT_MONO).text_size(px(12.))
+                        .line_height(px(16.)).text_center().whitespace_nowrap()
+                        .text_color(rgb(colors.foreground)).child(gain_label(self.current_level))),
             )
     }
 }
 
 const LED_SEGMENTS: usize = 36;
 const METER_HEIGHT: f32 = 356.;
+
+fn gain_at_y(y: Pixels, bounds: Bounds<Pixels>) -> f32 {
+    let position = 1. - f32::from(y - bounds.origin.y) / f32::from(bounds.size.height).max(1.);
+    db::db_from_pos(position)
+}
+
+fn stereo_level_db(pair: (f32, f32)) -> f32 {
+    db::gain_to_db(pair.0.max(pair.1))
+}
 
 // The engine supplies linear peaks; retain dB decay/hold timing, then display
 // normalized amplitude (not the gain fader's logarithmic position).
@@ -293,16 +305,11 @@ fn bar_segments(level: f32) -> Vec<Div> {
     }).collect()
 }
 
-fn led_segments(level: f32, hold: f32) -> Vec<Div> {
-    let held = ((hold * LED_SEGMENTS as f32).ceil() as usize).saturating_sub(1).min(LED_SEGMENTS - 1);
+fn led_segments(level: f32) -> Vec<Div> {
     (0..LED_SEGMENTS).map(|k| {
         let top = (k + 1) as f32 / LED_SEGMENTS as f32;
-        let peak = hold > 0. && k == held;
-        let color = if peak {
-            if hold >= 1. { theme::colors().destructive } else { theme::colors().foreground }
-        } else if level >= top { zone_color(top) }
-        else { theme::colors().border };
-        div().absolute().bottom(px(k as f32 * 10.)).size(px(6.))
+        let color = if level >= top { zone_color(top) } else { theme::colors().muted };
+        div().absolute().bottom(px(k as f32 * 10.)).w_full().h(px(6.))
             .rounded(px(2.)).bg(rgb(color))
     }).collect()
 }
@@ -310,6 +317,27 @@ fn led_segments(level: f32, hold: f32) -> Vec<Div> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fader_pointer_keeps_full_track_travel_and_endpoints() {
+        use gpui::{point, size};
+        let bounds = Bounds::new(point(px(17.), px(135.)), size(px(56.), px(METER_HEIGHT)));
+        assert_eq!(gain_at_y(px(135.), bounds), db::MAX_DB);
+        assert_eq!(gain_at_y(px(491.), bounds), db::MIN_DB);
+        assert_eq!(gain_at_y(px(100.), bounds), db::MAX_DB);
+        assert_eq!(gain_at_y(px(520.), bounds), db::MIN_DB);
+        let unity = bounds.origin.y + bounds.size.height * (1. - db::pos_from_db(0.));
+        assert!(gain_at_y(unity, bounds).abs() < 0.001);
+    }
+
+    #[test]
+    fn current_level_reads_louder_channel_without_gain_taper_or_peak_hold() {
+        assert_eq!(gain_label(stereo_level_db((0., 0.))), "-inf dB");
+        assert_eq!(gain_label(stereo_level_db((0.33, 0.75))), "-2.5 dB");
+        assert_eq!(gain_label(stereo_level_db((0.95, 0.33))), "-0.4 dB");
+        assert_eq!(gain_label(stereo_level_db((1., 0.))), "0.0 dB");
+        assert!(stereo_level_db((0., 5.)) > 12.);
+    }
 
     #[test]
     fn meter_uses_linear_engine_peak_not_fader_taper() {
