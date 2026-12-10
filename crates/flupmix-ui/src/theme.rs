@@ -1,5 +1,5 @@
 //! flup brand theme: generated tokens in `flup.rs` (dark default, light derived).
-//! Fix colours in the flup-brand `tokens.json` and regenerate; never edit `flup.rs`.
+//! Fix colours in the flup-ui `tokens.json` and regenerate; never edit `flup.rs`.
 
 use std::{
     borrow::Cow,
